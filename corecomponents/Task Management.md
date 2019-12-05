@@ -36,7 +36,7 @@ The framework provides a convenient _AbstractTask_ class that you can extend.
 
 Listing 1. ReportGenerationTask.java
 
-```
+```java
 @Component("reportgeneration-task")
 public class ReportGenerationTask extends AbstractTask {
 
@@ -83,7 +83,7 @@ Compliant methods have the requirements outlined below.
 
 Listing 2. Taskable method
 
-```
+```java
 @Taskable(name = "amortizationcalculation-task",
     description = "Amortization Calculation Task",
     parameters = {
@@ -110,7 +110,7 @@ Here immediate execution means setting up a task or sequence of tasks to run wit
 
 Listing 3. Execute immediate task
 
-```
+```java
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
@@ -132,7 +132,7 @@ You can schedule a task or a sequence of tasks to run once after a specified del
 
 Listing 4. Execute task after delay
 
-```
+```java
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
@@ -149,7 +149,7 @@ TaskMonitor taskMonitor = taskLauncher.launchTask(taskSetup);
 
 Listing 5. Execute task at specific time
 
-```
+```java
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
@@ -175,7 +175,7 @@ A task or a sequence of tasks can be setup to run periodically for a number of t
 
 Listing 5. Schedule task to run periodically and indefinitely
 
-```
+```java
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
@@ -191,7 +191,7 @@ taskLauncher.launchTask(taskSetup);
 
 Listing 6. Schedule task to run periodically a number of times
 
-```
+```java
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
