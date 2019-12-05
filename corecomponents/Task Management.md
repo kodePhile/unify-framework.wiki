@@ -2,7 +2,7 @@
 
 A task is a unit of programming that is executed in a separate thread. The framework defines a set of classes that allows you to manage the execution of tasks in your web application. This is shown in the figure below.
 
-<img src="images/taskcomponents.png" alt="Task Components" width="520" align="left">
+<img src="images/taskcomponents.png" alt="Task Components" width="520" align="center">
 Figure 1.0 Task components
  
 Execution of tasks is managed by the _TaskManager_ component. It provides and manages the various methods by which tasks can be execute. Tasks can be setup to run once, a number of times based on a certain period and continuously in a periodic manner. Tasks can start running immediately or after a specified delay period. Each of the task execution methods allow you to pass a set of parameters that a _Task_ might require to run. 

@@ -6,4 +6,4 @@ The pool of components is maintained by a lightweight container that provides th
 
 The framework makes available a pre-defined set of components that can be used or extended to develop your applications.
 
-* [Core Components](corecomponents/Core-Components)
+* [Core Components](/tcdng/unify-framework/wiki/Core-Components)
