@@ -81,7 +81,132 @@ Compliant methods have the requirements outlined below.
 2. A non-void return type.
 3. A least one parameter and the first parameter must be of type _TaskMonitor_.
 
-
 Listing 2. Taskable method
 
+```java
+@Taskable(name = "amortizationcalculation-task",
+    description = "Amortization Calculation Task",
+    parameters = {
+        @Parameter(name = "PRINCIPAL", type = BigDecimal.class),
+        @Parameter(name = "RATE", type = Double.class),
+        @Parameter(name = "TERM_MONTHS", type = Integer.class) },
+    limit = TaskExecLimit.ALLOW_MULTIPLE)
+public AmortizationSchedule calculateAmortization(TaskMonitor taskMonitor,
+    BigDecimal principal, Double rate, Integer termInMonths) throws UnifyException {
+    // Calculate amortization schedule using arguments
+    AmortizationSchedule amortizationSchedule = ...
+    
+    // Return task result
+    return amortizationSchedule;
+}
+```
 
+## Executing Tasks
+
+Setting up a task for execution using the _TaskLauncher_ component requires you to first compose a _TaskSetup_ object and then pass it as a parameter to an invocation of the task launcher’s _launchTask()_ method.  Depending on how you compose the _TaskSetup_ object you can execute a single task, or multiple tasks in sequence, immediately, after a delay or periodically.
+
+### Executing Task Immediately
+Here immediate execution means setting up a task or sequence of tasks to run without any initial delay. The exact time execution begins is ultimately determined by the Java platform thread scheduling mechanism which the _TaskManager_ component depends on.
+
+Listing 3. Execute immediate task
+
+```java
+// Get task launcher
+TaskLauncher taskLauncher
+    = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
+// Perform task setup
+Report report = ...
+TaskSetup taskSetup = TaskSetup.newBuilder(TaskExecType.RUN_IMMEDIATE)
+    .addTask("reportgeneration-task")
+    .setParam("REPORT_TO_GENERATE", report)
+    .setParam("REPORT_FILENAME", "C:\\reports\\DailyAccruals_20191205.pdf")
+    .build();
+// Launch task
+TaskMonitor taskMonitor = taskLauncher.launchTask(taskSetup);
+// Pass monitor to some observing process
+```
+
+### Scheduling Task to Run after Delay
+
+You can schedule a task or a sequence of tasks to run once after a specified delay or at some specified time in the future.
+
+Listing 4. Execute task after delay
+
+```
+// Get task launcher
+TaskLauncher taskLauncher
+    = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
+// Compose delayed task setup
+TaskSetup taskSetup = TaskSetup.newBuilder(**TaskExecType.RUN_AFTER**)
+    .addTask("batchuploadtask")
+    .setParam("filename", "premiums.csv")
+    .**delayInMillSec**(30 * 60 * 1000) // 30 minutes
+    .build();
+// Launch task (does not block)
+TaskMonitor taskMonitor = taskLauncher.launchTask(taskSetup);
+// Pass monitor to some task observing process
+```
+
+Listing 5. Execute task at specific time
+
+```
+// Get task launcher
+TaskLauncher taskLauncher
+    = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
+// Compose delayed task setup
+Calendar cal = Calendar.getInstance();
+cal.set(Calendar.MONTH, Calendar.DECEMBER);
+cal.set(Calendar.DAY_OF_MONTH, 31);
+cal.set(Calendar.HOUR_OF_DAY, 5);
+cal.set(Calendar.MINUTE, 0);
+
+TaskSetup taskSetup = TaskSetup.newBuilder(**TaskExecType.RUN_AFTER**)
+    .addTask("endOfYearReportTask")
+    .**delayUntil**(cal.getTime()) // December 31st, 5:00AM
+    .build();
+
+// Launch task (does not block)
+taskLauncher.launchTask(taskSetup);
+```
+
+### Scheduling Tasks to Run Periodically
+
+A task or a sequence of tasks can be setup to run periodically for a number of times or indefinitely. Periodic tasks will always run again, within the number of times restriction, irrespective of the results of the previous run.
+
+Listing 5. Schedule task to run periodically and indefinitely
+
+```
+// Get task launcher
+TaskLauncher taskLauncher
+    = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
+// Compose periodic (indefinite) task setup
+TaskSetup taskSetup = TaskSetup.newBuilder(**TaskExecType.RUN_PERIODIC**)
+    .addTask("processremotefiletask")
+    .setParam("branchCode", "011")
+    .**periodInMillSec**(60 * 1000) // Every 1 minute
+    .build();
+// Launch task
+taskLauncher.launchTask(taskSetup);
+```
+
+Listing 6. Schedule task to run periodically a number of times
+
+```
+// Get task launcher
+TaskLauncher taskLauncher
+    = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
+// Compose periodic (limited) task setup
+Calendar cal = Calendar.getInstance();
+cal.set(Calendar.HOUR_OF_DAY, 9);
+cal.set(Calendar.MINUTE, 0);
+cal.set(Calendar.SECOND, 0);
+TaskSetup taskSetup = TaskSetup.newBuilder(**TaskExecType.RUN_PERIODIC**)
+    .addTask("processremotefiletask")
+    .setParam("branchCode", "011")
+    .**delayUntil**(cal.getTime()) // Start at 9:00AM
+    .**periodInMillSec**(60 * 1000) // Every 1 minute
+    .**numberOfTimes**(60) //60 times
+    .build();
+// Launch task does not block
+taskLauncher.launchTask(taskSetup);
+```
