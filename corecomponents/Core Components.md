@@ -1,0 +1,13 @@
+## Core Components
+
+Unify Framework provides component frameworks for functional process logic, data storage and access and other ancillary system functions.
+
+* Persistence Framework with ORM
+* Transaction Management
+* Business Service Framework
+* [Task Management](Task-Management)
+* Cluster Management with Intra-cluster Communication
+* User Session Management
+* File Transfer Framework
+* Notification Framework
+* Report Generation Framework
