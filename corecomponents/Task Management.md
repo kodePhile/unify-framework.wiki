@@ -1,3 +1,5 @@
+## Overview
+
 A task is a unit of programming that is executed in a separate thread. The framework defines a set of classes that allows you to manage the execution of tasks in your web application. This is shown in the figure below.
 
 <img src="images/taskcomponents.png" alt="Task Components" width="520" align="center">
@@ -32,44 +34,42 @@ Get execution input parameters from the _TaskInput object_ and write any expecte
 The framework provides a convenient _AbstractTask_ class that you can extend.
 
 
-Listing 1. PrintMessageTask.java
+Listing 1. ReportGenerationTask.java
 
 ```java
-@Component("printmessage-task")
-public class PrintMessageTask extends AbstractTask {
+@Component("reportgeneration-task")
+public class ReportGenerationTask extends AbstractTask {
 
-    public static final String MESSAGE_TO_PRINT = "MESSAGE_TO_PRINT";
-    public static final String PRINT_COUNT = "PRINT_COUNT";
+    public static final String REPORT_TO_GENERATE = "REPORT_TO_GENERATE";
+    public static final String REPORT_FILENAME = "REPORT_FILENAME";
 
     public static final String SUCCESS_INDICATOR = "SUCCESS_INDICATOR";
+
+    @Configurable
+    private ReportServer reportServer;
 
     @Override
     public void execute(TaskMonitor taskMonitor, TaskInput taskInput,
         TaskOutput taskOutput) throws UnifyException {
-        String msg = taskInput.getParam(String.class, MESSAGE_TO_PRINT);
-        int printCount = taskInput.getParam(int.class, PRINT_COUNT);
+        Report report = taskInput.getParam(Report.class, REPORT_TO_GENERATE);
+        String filename = taskInput.getParam(String.class, REPORT_FILENAME);
 
-        taskMonitor.addMessage("Starting printing...");
-        for (int i = 0; i < printCount; i++) {
-            if (taskMonitor.isCanceled()) {
-                // Stop printing if cancel message
-                break;
-            }
+        FileOutputStream fos = null;
+        try {
+            //Open file to write report to
+            fos = new FileOutputStream(filename);
 
-            taskMonitor.addMessage("Printing line " + i);
-
-            // Print line
-            System.out.println(msg);
+            // Generate report
+            reportServer.generateReport(report, fos);
+        } catch (FileNotFoundException e) {
+            throwOperationErrorException(e);
+        } finally {
+            IOUtils.close(fos);
         }
 
-        if (taskMonitor.isCanceled()) {
-            taskMonitor.addMessage("Printing was canceled!");
-            taskOutput.setResult(SUCCESS_INDICATOR, Boolean.FALSE);
-        } else {
-            taskMonitor.addMessage("Printing completed.");
-            taskOutput.setResult(SUCCESS_INDICATOR, Boolean.TRUE);
-        }
-    }
+        taskOutput.setResult(REPORT_FILENAME, filename);
+        taskOutput.setResult(SUCCESS_INDICATOR, Boolean.TRUE);
+    }   
 }
 ```
 
