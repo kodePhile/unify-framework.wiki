@@ -132,15 +132,15 @@ You can schedule a task or a sequence of tasks to run once after a specified del
 
 Listing 4. Execute task after delay
 
-```
+```java
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
 // Compose delayed task setup
-TaskSetup taskSetup = TaskSetup.newBuilder(**TaskExecType.RUN_AFTER**)
+TaskSetup taskSetup = TaskSetup.newBuilder(TaskExecType.RUN_AFTER)
     .addTask("batchuploadtask")
     .setParam("filename", "premiums.csv")
-    .**delayInMillSec**(30 * 60 * 1000) // 30 minutes
+    .delayInMillSec(30 * 60 * 1000) // 30 minutes
     .build();
 // Launch task (does not block)
 TaskMonitor taskMonitor = taskLauncher.launchTask(taskSetup);
@@ -149,7 +149,7 @@ TaskMonitor taskMonitor = taskLauncher.launchTask(taskSetup);
 
 Listing 5. Execute task at specific time
 
-```
+```java
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
@@ -160,9 +160,9 @@ cal.set(Calendar.DAY_OF_MONTH, 31);
 cal.set(Calendar.HOUR_OF_DAY, 5);
 cal.set(Calendar.MINUTE, 0);
 
-TaskSetup taskSetup = TaskSetup.newBuilder(**TaskExecType.RUN_AFTER**)
+TaskSetup taskSetup = TaskSetup.newBuilder(TaskExecType.RUN_AFTER)
     .addTask("endOfYearReportTask")
-    .**delayUntil**(cal.getTime()) // December 31st, 5:00AM
+    .delayUntil(cal.getTime()) // December 31st, 5:00AM
     .build();
 
 // Launch task (does not block)
@@ -175,15 +175,15 @@ A task or a sequence of tasks can be setup to run periodically for a number of t
 
 Listing 5. Schedule task to run periodically and indefinitely
 
-```
+```java
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
 // Compose periodic (indefinite) task setup
-TaskSetup taskSetup = TaskSetup.newBuilder(**TaskExecType.RUN_PERIODIC**)
+TaskSetup taskSetup = TaskSetup.newBuilder(TaskExecType.RUN_PERIODIC)
     .addTask("processremotefiletask")
     .setParam("branchCode", "011")
-    .**periodInMillSec**(60 * 1000) // Every 1 minute
+    .periodInMillSec(60 * 1000) // Every 1 minute
     .build();
 // Launch task
 taskLauncher.launchTask(taskSetup);
@@ -191,7 +191,7 @@ taskLauncher.launchTask(taskSetup);
 
 Listing 6. Schedule task to run periodically a number of times
 
-```
+```java
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
@@ -200,12 +200,12 @@ Calendar cal = Calendar.getInstance();
 cal.set(Calendar.HOUR_OF_DAY, 9);
 cal.set(Calendar.MINUTE, 0);
 cal.set(Calendar.SECOND, 0);
-TaskSetup taskSetup = TaskSetup.newBuilder(**TaskExecType.RUN_PERIODIC**)
+TaskSetup taskSetup = TaskSetup.newBuilder(TaskExecType.RUN_PERIODIC)
     .addTask("processremotefiletask")
     .setParam("branchCode", "011")
-    .**delayUntil**(cal.getTime()) // Start at 9:00AM
-    .**periodInMillSec**(60 * 1000) // Every 1 minute
-    .**numberOfTimes**(60) //60 times
+    .delayUntil(cal.getTime()) // Start at 9:00AM
+    .periodInMillSec(60 * 1000) // Every 1 minute
+    .numberOfTimes(20) //20 times
     .build();
 // Launch task does not block
 taskLauncher.launchTask(taskSetup);
