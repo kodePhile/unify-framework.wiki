@@ -4,7 +4,7 @@ File transfer operations are a common feature of enterprise applications. Files 
 Conversely, files may be required to be copied over from a remote machine to an application server’s file system. A simple example where a file transfer mechanism is required is an operational requirement where reports generated on an application server must be moved over to a remote archiving machine. Another example is in financial institutions where SWIFT files have to be copied from a remote gateway server to an application server before they can be processed.
 
 There exist numerous protocols for executing a file transfer between multiple machines on a computer network. Some are proprietary and operating system dependent while others are open standards based and supported by many operating systems.
-The framework abstracts away the complexities of the underlying file transfer protocol by defining a _com.tcdng.unify.core.file.FileTranferServer_ component interface.
+The framework abstracts away the complexities of the underlying file transfer protocol by defining a _com.tcdng.unify.core.file.FileTransferServer_ component interface.
 This interface represents a file server component with various methods for file transfer and other file related operations targeted at local or remote file systems.
 
 <img src="images/filecomponents.png" alt="File Components" width="600" align="center">
