@@ -48,7 +48,7 @@ Report report = Report.newBuilder()
     .build();
 ```
 
-### Composing a Static Report using Bean collection
+### Composing a Static Report using Bean Collection
 
 Listing 2: Composing a static report using bean collection
 

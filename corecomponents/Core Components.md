@@ -7,5 +7,5 @@ Unify core provides component frameworks for functional process logic, data stor
 * Cluster Management with Intra-cluster Communication
 * User Session Management
 * [File Transfer Framework](File-Transfer-Framework)
-* Notification Framework
+* [Notification Framework](Notification-Framework)
 * [Report Generation Framework](Report-Generation-Framework)
