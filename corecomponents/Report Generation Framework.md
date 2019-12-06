@@ -87,39 +87,6 @@ Report report = Report.newBuilder()
 Listing 4: Composing a dynamic report using bean collection
 
 ```java
-public class Account {
-    private String accountNo;
-    private String customerName;
-    private BigDecimal availBalance;
-    private String status;
-    
-    public Account(String accountNo, String customerName, BigDecimal availBalance,
-            String status) {
-        this.accountNo = accountNo;
-        this.customerName = customerName;
-        this.availBalance = availBalance;
-        this.status = status;
-    }
-
-    public String getAccountNo() {
-        return accountNo;
-    }
-
-    public String getCustomerName() {
-        return customerName;
-    }
-
-    public BigDecimal getAvailBalance() {
-        return availBalance;
-    }
-
-    public String getStatus() {
-        return status;
-    }    
-}
-```
-
-```java
 //Building a dynamic report with a bean collection
 List<Account>accountList = ...
 Report report = Report.newBuilder()
