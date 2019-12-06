@@ -4,7 +4,7 @@ Reporting is a standard feature of enterprise applications. Organizations have a
 
 Reports have different forms and may contain information presented as text in tabular layout, graphical information as charts or images, and even sub-reports. They can also be produced in various file formats depending on who or what the intended report consumer is. Common formats include the Adobe Portable Document Format (PDF), the Microsoft Word and Excel formats (DOC, XLS), Comma-separated format (CSV) and HTML format. Reports can also be of different page sizes and orientation which include portrait or landscape.
 
-<img src="images/reportingcomponents.png" alt="Reporting Components" width="480" align="center">
+<img src="images/reportingcomponents.png" alt="Reporting Components" width="484" align="center">
 
 Figure 1.0 Reporting components
  
@@ -87,12 +87,44 @@ Report report = Report.newBuilder()
 Listing 4: Composing a dynamic report using bean collection
 
 ```java
+public class Account {
+    private String accountNo;
+    private String customerName;
+    private BigDecimal availBalance;
+    private String status;
+    
+    public Account(String accountNo, String customerName, BigDecimal availBalance,
+            String status) {
+        this.accountNo = accountNo;
+        this.customerName = customerName;
+        this.availBalance = availBalance;
+        this.status = status;
+    }
+
+    public String getAccountNo() {
+        return accountNo;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public BigDecimal getAvailBalance() {
+        return availBalance;
+    }
+
+    public String getStatus() {
+        return status;
+    }    
+}
+```
+
+```java
 //Building a dynamic report with a bean collection
 List<Account>accountList = ...
 Report report = Report.newBuilder()
     .title("Accounts")
     .format(ReportFormat.CSV)
-    .layout(ReportLayout.TABULAR)
     .beanCollection(accountList)
     .template("background.jrxml")
     .addColumn("Account", "accountNo", String.class, 10)
