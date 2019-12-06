@@ -97,3 +97,90 @@ if (email.isSent()) {
     // Email send failure
 }
 ```
+
+## Short Message Service (SMS)
+
+SMS is a text-messaging service that enables telephone and mobile devices to exchange short text messages. Messages are limited to a maximum of 160 alpha-numeric characters.
+
+The framework provides an _SmsServer_ component with interface methods for the configuration of SMS gateways and for sending of SMS. The _Sms_ data object represents an SMS message.
+
+<img src="images/smscomponents.png" alt="SMS Components" width="559" align="center">
+ 
+Figure 2. SMS components
+
+Sending SMS requires the following steps:
+1.  Configure an SMS gateway on an _SmsServer_ component instance. This should be done once for a specific configuration; typically on first use or on application startup. Re-configuration can also be done if the SMS gateway’s settings change during the _SmsServer_ component lifetime.
+2.  Compose one or more _Sms_ objects.
+3.  Send composed _Sms_ objects using any of the _SmsServer_ _sendSms()_ methods.
+
+### Configuring an SMS Server
+
+To configure an SMS gateway on an _SmsServer_ component, you need to build an _SmsServerConfig_ data object with details that include:
+* Host address that identifies the gateway on the network.
+* Host port that specifies the port to connect to on the gateway.
+* Network security type which can be one of the enumerated types in _NetworkSecurityType_.
+* Optional username and password if login is required at the gateway.
+* Optional authentication component name if login is required at the gateway and authentication details are provided by an _Authentication_ component.
+
+Since an _SmsServer_ supports multiple gateway configurations, you need to supply a unique name for each configuration.
+
+Listing 4: Configuring an SMS server
+
+```java
+// Get server component
+SmsServer smsServer = ...
+    
+// Build configuration
+SmsServerConfig config = SmsServerConfig.newBuilder()
+    .hostAddress("gateway.smszone.com")
+    .hostPort(9500)
+    .useSecurityType(NetworkSecurityType.SSL)
+    .username("harry")
+    .password("xyz432")
+    .build();
+        
+// Configure with configuration name 'smsGateway1'
+smsServer.configure("smsGateway1", config);
+```
+
+### Composing an SMS Message
+
+An Sms message has a simple structure that contains the sender phone number, the reciever phone number, the message text and an optional message ID. Perform the steps below, in no particular order, to compose an _Sms_ object using the _Sms.Builder_.
+* Use the _withId()_ method to set the SMS ID.
+* Use the _fromSender()_ method to set the sender phone number.
+* Use the _fromReceiver()_ method to set the receiver phone number.
+* Use the _containingMessage()_ method to set the message text.
+
+Listing 5: Composing an SMS
+
+```java
+Sms sms = Sms.newBuilder()
+    .withId("2")
+    .fromSender("7205")
+    .toReciever("+234802094XXXX")
+    .containingMessage("Account: 0123456789, Balance:N920,051.00")
+    .build();
+```
+
+### Sending an SMS
+
+Send SMS using any of the _SmsServer_ instance _sendSms()_ methods.
+
+Listing 6: Sending an SMS
+
+```java
+/// Compose SMS
+Sms sms = ...
+
+// Get sms server
+SmsServer smsServer = ...
+    
+// Send sms using 'smsGateway1' configuration
+smsServer.sendSms(“smsGateway1”, sms);
+
+if (sms.isSent()) {
+    // Sms successfully sent
+} else {
+    // Sms send failure
+}
+```
