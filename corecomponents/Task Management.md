@@ -2,7 +2,7 @@
 
 A task is a unit of programming that is executed in a separate thread. The framework defines a set of classes that allows you to manage the execution of tasks in your web application. This is shown in the figure below.
 
-<img src="images/taskcomponents.png" alt="Task Components" width="520" align="center">
+<img src="images/taskcomponents.png" alt="Task Components" width="600" align="center">
 
 Figure 1.0 Task components
  
