@@ -92,8 +92,9 @@ FileTransferSetup fileTransferSetup = FileTransferSetup.newBuilder()
     .useAuthenticationPassword("admin123")
     .build();
     
-// Check if remote file exists
-boolean fileExists = fileTransferServer.remoteFileExists(fileTransferSetup, "ServerRules.txt");
+// Check if remote file 'ServerRules.txt' exists
+boolean fileExists = fileTransferServer.remoteFileExists(fileTransferSetup,
+        "ServerRules.txt");
 ```
 
 ### Create a Remote Path
@@ -181,7 +182,8 @@ FileTransferSetup fileTransferSetup = FileTransferSetup.newBuilder()
     .localPath("C:\\order\\reports")
     .build();
 
-// Upload local file 'OrderSummary.pdf' to remote folder as 'OrderSummary_20181111.pdf'
+// Upload local file 'OrderSummary.pdf' to remote
+// folder as 'OrderSummary_20181111.pdf'
 fileTransferServer.uploadFile(fileTransferSetup, "OrderSummary_20181111.pdf",
         "OrderSummary.pdf");
 ```
@@ -226,7 +228,8 @@ FileTransferSetup fileTransferSetup = FileTransferSetup.newBuilder()
     .localPath("C:\\transaction\\swift")
     .build();
 
-// Download file 'Sample_MT103.txt' from remote path to local system as 'Unprocessed_MT103.txt'
+// Download file 'Sample_MT103.txt' from remote path to local
+// system as 'Unprocessed_MT103.txt'
 fileTransferServer.downloadFile(fileTransferSetup, "Sample_MT103.txt",
         "Unprocessed_MT103.txt");
 ```
