@@ -34,7 +34,7 @@ the report file format, the report size and orientation, and of course in some c
 * Use the _shadeOddRows()_ method to shade alternate rows in generated report. Defaults to _false_ and applies only to dynamic reports.
 * Use the _underlineRows()- method to display an underline for every row in generated report. Defaults to _false_ and applies only to dynamic reports.
 
-### Composing a Static Report
+### Composing a Static Report using Datasource
 
 Listing 1: Composing a static report with datasource
 
@@ -48,7 +48,9 @@ Report report = Report.newBuilder()
     .build();
 ```
 
-Listing 2: Composing a static report with bean collection
+### Composing a Static Report using Bean collection
+
+Listing 2: Composing a static report using bean collection
 
 ```java
 //Composing a static report with data from bean collection
@@ -62,7 +64,7 @@ Report report = Report.newBuilder()
     .build();
 ```
 
-### Composing a Dynamic Report
+### Composing a Dynamic Report using Datasource
 
 Listing 3: Composing a dynamic report using datasource
 
@@ -83,6 +85,8 @@ Report report = Report.newBuilder()
     .landscape(true) //Report with landscape orientation
     .build();
 ```
+
+### Composing a Dynamic Report using Bean Collection
 
 Listing 4: Composing a dynamic report using bean collection
 
