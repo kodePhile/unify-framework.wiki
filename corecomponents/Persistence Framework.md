@@ -225,6 +225,18 @@ List<Book> bookList1 = db.findAll(query); // Fetch table fields only
 List<Book> bookList2 = db.listAll(query); // Fetch table and view fields
 ```
 
+Field retrieval map for various property types and methods.
+
+| Method | @Id | @Version | @Column | @ListOnly | @Child | @ChildList |
+|--------|-----|----------|---------|-----------|--------|------------|
+| find() | x | x | x |   | x | x |
+| findAll() | x | x | x |   |   |   |
+| findLean() | x | x | x |   |   |   |
+| list() | x | x | x | x | x | x |
+| listAll() | x | x | x | x  |   |   |
+| listLean() | x | x | x | x |   |   |
+
+
 ### Updating Database Records
 
 Update an entire record by ID.
