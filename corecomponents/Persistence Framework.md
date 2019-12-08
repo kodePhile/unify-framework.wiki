@@ -186,7 +186,7 @@ while(...data available...) {
 
 ### Retrieving Database Records
 
-You can retrieve a single record by ID.
+Retrieve a single record by ID.
 
 ```java
 //Get database
@@ -198,7 +198,7 @@ Book book1 = db.find(Book.class, bookId); // Fetch table fields only
 Book book2 = db.list(Book.class, bookId); // Fetch table and view fields
 ```
 
-You can retrieve a single record by query.
+Retrieve a single record by query.
 
 ```java
 //Get database
@@ -211,7 +211,7 @@ Book book1 = db.find(query); // Fetch table fields only
 Book book2 = db.list(query); // Fetch table and view fields
 ```
 
-You can retrieve multiple records by query
+Retrieve multiple records by query
 
 ```java
 //Get database
@@ -227,7 +227,7 @@ List<Book> bookList2 = db.listAll(query); // Fetch table and view fields
 
 ### Updating Database Records
 
-You can update an entire record by ID.
+Update an entire record by ID.
 
 ```java
 //Get database
@@ -244,7 +244,7 @@ author.setEmail("helon.habila@writers.com");
 db().updateById(author);
 ```
 
-You can update specific fields in a record by ID.
+Update specific columns in a record by ID.
 
 ```java
 //Get database
@@ -258,7 +258,7 @@ db().updateById(Author.class, authorId,
             .add("telephone", "+12993884774"));
 ```
 
-You can update multiple records that match certain criteria.
+Update multiple records that match certain criteria.
 
 ```java
 //Get database
@@ -274,7 +274,7 @@ db().updateAll(query, new Update().add("price", 30.00));
 
 ### Deleting Database Records
 
-You can delete a record by ID.
+Delete a record by ID.
 
 ```java
 //Get database
@@ -285,7 +285,7 @@ Long authorId = ...
 db.delete(Author.class, authorId);
 ```
 
-You can delete multiple records that match certain criteria.
+Delete multiple records that match certain criteria.
 
 ```java
 //Get database
