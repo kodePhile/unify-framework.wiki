@@ -38,7 +38,7 @@ tm.beginTransaction(); //Start database transaction
 try {
     // Execute database operations
     Long authorId = (Long) db().create(author);
-    for(Book book: bookList) {
+    for (Book book: bookList) {
         book.setAuthorId(authorId);
         db().create(book);
     }
@@ -81,7 +81,7 @@ try {
 Annotation-based transaction management is implemented using _BusinessService_ methods and _@Transactional_ annotation.
 Method entry and exit points serve as transaction boundaries.
 
-Listing 3: Transactional business service method
+Listing 3: Annotation directly on business service method
 
 ```java
 @Component("library-businessservice")
@@ -89,10 +89,11 @@ public class LibraryBusinessServiceImpl extends AbstractBusinessService
     implements LibraryService {
     
     @Transactional
-    public Long createAuthorBookList(Author author, List<Book> bookList) throws UnifyException {
+    public Long createBooks(Author author, List<Book> bookList)
+        throws UnifyException {
         // Execute database operations
         Long authorId = (Long) db().create(author);
-        for(Book book: bookList) {
+        for (Book book: bookList) {
             book.setAuthorId(authorId);
             db().create(book);
         }
