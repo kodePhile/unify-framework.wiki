@@ -14,9 +14,11 @@ Figure 1.0 Transaction management components
 
 You apply transaction management to your applications by:
 * Manipulating the _DatabaseTransactionManager_ and _Database_ components programmatically
-* Utilizing the integration with _BusinessService_ components using dedicated Java annotations and supporting methods
+* Utilizing the integration with _BusinessService_ components using dedicated Java annotations
 
 ## Programmatic Transaction Management
+
+Perform transaction management programmatically using the _DatabaseTransactionManager_ component.
 
 ### Programmatic Single level Transaction Management
 
@@ -26,11 +28,14 @@ You apply transaction management to your applications by:
 
 ## Annotation-based Transaction Management
 
+Annotation-based transaction management is implemented using _BusinessService_ methods and _@Transactional_ annotation.
+Method entry and exit points serve as transaction boundaries.
+
 ### Annotation Single level Transaction Management
 
 ### Annotation Nested Transaction Management
 
-## Supported Transaction Propagation Rules
+## Supported Transaction Propagation
 
 | Propagation | Description |
 |-------------|-------------|
