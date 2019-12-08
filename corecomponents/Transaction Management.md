@@ -30,3 +30,15 @@ You apply transaction management to your applications by:
 
 ### Annotation Nested Transaction Management
 
+## Supported Transaction Propagation Rules
+
+| Propagation | Description |
+|-------------|-------------|
+| REQUIRED | A new transaction is created for method if caller has no transaction otherwise method joins caller’s transaction. |
+| REQUIRES_NEW | Always creates a new transaction for method and suspends the caller’s transaction if it has one. |
+| SUPPORTS | Method joins the caller’s transaction if it has one otherwise no transaction is used. |
+| NOT_SUPPORTED | Method does not use any transaction. Caller’s transaction is suspended if it has one. |
+| MANDATORY | Method joins caller’s transaction. Caller must have a transaction otherwise an exception is thrown. | 
+| NEVER | Method does not use any transaction. Caller must not have a transaction otherwise an exception is thrown. |
+
+
