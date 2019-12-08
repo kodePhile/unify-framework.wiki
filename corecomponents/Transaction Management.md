@@ -20,20 +20,89 @@ You apply transaction management to your applications by:
 
 Perform transaction management programmatically using the _DatabaseTransactionManager_ component.
 
-### Programmatic Single level Transaction Management
+Listing 1: Programmatic transaction management
 
-### Programmatic Nested Transaction Management
+```java
+// Get transaction manager
+DatabaseTransactionManager tm = ...
 
-### Programmatic Savepoint
+// Get database
+Database db = ...
+
+// Records to create
+Author author = ...
+List<Book> bookList = ...
+
+// Perform transaction
+tm.beginTransaction(); //Start database transaction
+try {
+    // Execute database operations
+    Long authorId = (Long) db().create(author);
+    for(Book book: bookList) {
+        book.setAuthorId(authorId);
+        db().create(book);
+    }
+} catch(Exception e) {
+    tm.setRollback(); // Rollback entire transaction on exception
+    throw e;
+} finally {
+    tm.endTransaction(); // End database transaction
+}
+```
+
+Listing 2: Programmatic transaction management with savepoint
+
+```java
+// Get transaction manager
+DatabaseTransactionManager tm = ...
+
+// Get database
+Database db = ...
+
+// Perform transaction with save point
+tm.beginTransaction();
+try {
+    // Execute database operations
+    db.create(apple);
+    tm.setSavePoint(); // Savepoint
+
+    db.create(new Fruit("banana", "yellow", 45.00));
+    ...
+} catch(Exception e) {
+    tm.rollbackToSavePoint(); // Rollback transaction to savepoint
+    throw e;
+} finally {
+    tm.endTransaction();
+}
+```
 
 ## Annotation-based Transaction Management
 
 Annotation-based transaction management is implemented using _BusinessService_ methods and _@Transactional_ annotation.
 Method entry and exit points serve as transaction boundaries.
 
-### Annotation Single level Transaction Management
+Listing 3: Transactional business service method
 
-### Annotation Nested Transaction Management
+```java
+@Component("library-businessservice")
+public class LibraryBusinessServiceImpl extends AbstractBusinessService
+    implements LibraryService {
+    
+    @Transactional
+    public Long createAuthorBookList(Author author, List<Book> bookList) throws UnifyException {
+        // Execute database operations
+        Long authorId = (Long) db().create(author);
+        for(Book book: bookList) {
+            book.setAuthorId(authorId);
+            db().create(book);
+        }
+        
+        // Return author ID
+        return authorId;
+    }
+...
+}
+```
 
 ## Supported Transaction Propagation
 
