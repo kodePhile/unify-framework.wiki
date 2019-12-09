@@ -10,7 +10,7 @@ Currently, the framework provides components for email notification and interfac
 
 The framework provides an _EmailServer_ component with interface methods for the configuration of remote email host servers and sending of email to a specific configured remote server. There is also an _Email_ data object that encapsulates the properties of an email message.
 
-<img src="images/emailcomponents.png" alt="Email Components" width="561" align="center">
+<img src="images/corecomponents/emailcomponents.png" alt="Email Components" width="561" align="center">
 
 Figure 1.0 Email components
 
@@ -104,7 +104,7 @@ SMS is a text-messaging service that enables telephone and mobile devices to exc
 
 The framework provides an _SmsServer_ component with interface methods for the configuration of SMS gateways and for sending of SMS. The _Sms_ data object represents an SMS message.
 
-<img src="images/smscomponents.png" alt="SMS Components" width="559" align="center">
+<img src="images/corecomponents/smscomponents.png" alt="SMS Components" width="559" align="center">
  
 Figure 2. SMS components
 

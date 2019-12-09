@@ -4,7 +4,7 @@ Reporting is a standard feature of enterprise applications. Organizations have a
 
 Reports have different forms and may contain information presented as text in tabular layout, graphical information as charts or images, and even sub-reports. They can also be produced in various file formats depending on who or what the intended report consumer is. Common formats include the Adobe Portable Document Format (PDF), the Microsoft Word and Excel formats (DOC, XLS), Comma-separated format (CSV) and HTML format. Reports can also be of different page sizes and orientation which include portrait or landscape.
 
-<img src="images/reportingcomponents.png" alt="Reporting Components" width="484" align="center">
+<img src="images/corecomponents/reportingcomponents.png" alt="Reporting Components" width="484" align="center">
 
 Figure 1.0 Reporting components
  

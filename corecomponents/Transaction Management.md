@@ -8,7 +8,7 @@ Thus, database transactions are utilized for consistency and to effectively main
 
 Unify framework makes available mechanisms for managing transactions including support for transaction propagation control, nested transactions, cross-database transactions and savepoints. These mechanisms, provided by the _DatabaseTransactionManager_ component, are integrated with the platform's persistence framework and business service framework.
 
-<img src="images/txnmanagementcomponents.png" alt="Transaction Management Components" width="357" align="center">
+<img src="images/corecomponents/txnmanagementcomponents.png" alt="Transaction Management Components" width="357" align="center">
 
 Figure 1.0 Transaction management components
 

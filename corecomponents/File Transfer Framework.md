@@ -7,7 +7,7 @@ There exist numerous protocols for executing a file transfer between multiple ma
 The framework abstracts away the complexities of the underlying file transfer protocol by defining a _FileTransferServer_ component interface.
 This interface represents a file server component with various methods for file transfer and other file related operations targeted at local or remote file systems.
 
-<img src="images/filecomponents.png" alt="File Components" width="600" align="center">
+<img src="images/corecomponents/filecomponents.png" alt="File Components" width="600" align="center">
 
 Figure 1.0 File transfer components
 
