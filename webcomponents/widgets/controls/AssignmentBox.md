@@ -15,7 +15,7 @@ Listing 1: Assignment Box
     unassignList:privilegenotinlist
 ```
 
-<img src="images/webcomponents/widgets/controls/assignmentbox.png" alt="AssignmentBox" align="center">
+<img src="images/webcomponents/widgets/controls/assignmentbox.png" alt="AssignmentBox" width="600" align="center">
 
 Figure 1.0 AssignmentBox
 
