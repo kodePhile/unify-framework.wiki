@@ -114,6 +114,7 @@ Listing 3. Execute immediate task
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
+
 // Perform task setup
 Report report = ...
 TaskSetup taskSetup = TaskSetup.newBuilder(TaskExecType.RUN_IMMEDIATE)
@@ -121,8 +122,10 @@ TaskSetup taskSetup = TaskSetup.newBuilder(TaskExecType.RUN_IMMEDIATE)
     .setParam("REPORT_TO_GENERATE", report)
     .setParam("REPORT_FILENAME", "C:\\reports\\DailyAccruals_20191205.pdf")
     .build();
+
 // Launch task
 TaskMonitor taskMonitor = taskLauncher.launchTask(taskSetup);
+
 // Pass monitor to some observing process
 ```
 
@@ -136,14 +139,17 @@ Listing 4. Execute task after delay
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
+
 // Compose delayed task setup
 TaskSetup taskSetup = TaskSetup.newBuilder(TaskExecType.RUN_AFTER)
     .addTask("batchuploadtask")
     .setParam("filename", "premiums.csv")
     .delayInMillSec(30 * 60 * 1000) // 30 minutes
     .build();
+
 // Launch task (does not block)
 TaskMonitor taskMonitor = taskLauncher.launchTask(taskSetup);
+
 // Pass monitor to some task observing process
 ```
 
@@ -153,6 +159,7 @@ Listing 5. Execute task at specific time
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
+
 // Compose delayed task setup
 Calendar cal = Calendar.getInstance();
 cal.set(Calendar.MONTH, Calendar.DECEMBER);
@@ -179,12 +186,14 @@ Listing 5. Schedule task to run periodically and indefinitely
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
+
 // Compose periodic (indefinite) task setup
 TaskSetup taskSetup = TaskSetup.newBuilder(TaskExecType.RUN_PERIODIC)
     .addTask("processremotefiletask")
     .setParam("branchCode", "011")
     .periodInMillSec(60 * 1000) // Every 1 minute
     .build();
+
 // Launch task
 taskLauncher.launchTask(taskSetup);
 ```
@@ -195,6 +204,7 @@ Listing 6. Schedule task to run periodically a number of times
 // Get task launcher
 TaskLauncher taskLauncher
     = (TaskLauncher) getComponent(ApplicationComponents.APPLICATION_TASKLAUNCHER);
+
 // Compose periodic (limited) task setup
 Calendar cal = Calendar.getInstance();
 cal.set(Calendar.HOUR_OF_DAY, 9);
@@ -207,6 +217,7 @@ TaskSetup taskSetup = TaskSetup.newBuilder(TaskExecType.RUN_PERIODIC)
     .periodInMillSec(60 * 1000) // Every 1 minute
     .numberOfTimes(20) //20 times
     .build();
+
 // Launch task does not block
 taskLauncher.launchTask(taskSetup);
 ```
