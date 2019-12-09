@@ -23,4 +23,4 @@ Listing 2: Button with icon
 
 | Name | Required | Type | Description |
 |------|----------|------|-------------|
-| imageSrc | true | String | A _String_ value that specifies the image resource to be used when rendering button. This attribute is optional. |
+| imageSrc | true | String | Specifies the image resource to be used when rendering button. |

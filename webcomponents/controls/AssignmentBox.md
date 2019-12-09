@@ -22,12 +22,12 @@ Listing 1: Assignment Box
 
 | Name | Required | Type | Description |
 |------|----------|------|-------------|
-| assignList | true | String | Name of _ListCommand_ component that backs selected item list. This attribute is mandatory. |
-| unassignList | true | String | Name of _ListCommand_ component that backs available item list. This attribute is mandatory. |
-| filterList1 | false | String | Name of _ListCommand_ component that backs filter list 1. If supplied, a dropdown is rendered for filtering. This attribute is optional. |
-| filterList2 | false | String | Name of _ListCommand_ component that backs filter list 2. If supplied, a dropdown is rendered for filtering. This attribute is optional. |
-| assignCaption | true | String | Caption of selected items multi-select window. Can be a plain string or a message key. This attribute is mandatory. |
-| unassignCaption | true | String | Caption of available items multi-select window. Can be a plain string or a message key. This attribute is mandatory. |
+| assignList | true | String | Name of _ListCommand_ component that backs selected item list. |
+| unassignList | true | String | Name of _ListCommand_ component that backs available item list. |
+| filterList1 | false | String | Name of _ListCommand_ component that backs filter list 1. If supplied, a dropdown is rendered for filtering. |
+| filterList2 | false | String | Name of _ListCommand_ component that backs filter list 2. If supplied, a dropdown is rendered for filtering. |
+| assignCaption | true | String | Caption of selected items multi-select window. Can be a plain string or a message key. |
+| unassignCaption | true | String | Caption of available items multi-select window. Can be a plain string or a message key. |
 | filterCaption1 | false | String | Caption of filter 1 dropdown list. Required only if filterList1 attribute is set. |
 | filterCaption2 | false | String | Caption of filter 2 dropdown list. Required only if filterList2 attribute is set. |
-| size | false | Integer | Size of multi-select windows in rows. This attribute is optional. |
+| size | false | Integer | Size of multi-select windows in rows. |
