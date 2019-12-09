@@ -7,5 +7,6 @@ The framework makes available, to the developer, a solid set of reusable and ext
 The framework aims to avoid the mishmash of varying technologies by providing a unified full stack platform.
 
 * [Unify Container](/tcdng/unify-framework/wiki/Unify-Container)
+* [Unify Component](/tcdng/unify-framework/wiki/Unify-Component)
 * [Core Components](/tcdng/unify-framework/wiki/Core-Components)
 * [Web Components](/tcdng/unify-framework/wiki/Web-Components)
