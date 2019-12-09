@@ -76,18 +76,36 @@ try {
 }
 ```
 
-## Annotation-based Transaction Management
+## Transaction Management using Annotation
 
 Annotation-based transaction management is implemented using _BusinessService_ methods and _@Transactional_ annotation.
-Method entry and exit points serve as transaction boundaries.
+Method entry and exit points serve as database transaction boundaries.
 
-Listing 3: Annotation directly on business service method
+Listing 3: Annotation on business service component
 
 ```java
-@Component("library-businessservice")
-public class LibraryBusinessServiceImpl extends AbstractBusinessService
+@Transactional
+@Component("fruitstore-service")
+public class FruitStoreServiceImpl extends AbstractBusinessService
+    implements FruitStoreService {
+    
+    @Override
+    public List<Fruit> findFruits(Query<Fruit> query) throws UnifyException {
+        // Execute database operations
+        return db().findAll(query;
+    }
+...
+}
+```
+
+Listing 4: Annotation directly on business service method
+
+```java
+@Component("library-service")
+public class LibraryServiceImpl extends AbstractBusinessService
     implements LibraryService {
     
+    @Override
     @Transactional
     public Long createBooks(Author author, List<Book> bookList)
         throws UnifyException {
