@@ -17,7 +17,6 @@ Listing 1: Assignment Box
 
 <img src="images/webcomponents/widgets/controls/assignmentbox.png" alt="AssignmentBox" width="600" align="center">
 
-Figure 1.0 AssignmentBox
 
 ## Attributes
 
