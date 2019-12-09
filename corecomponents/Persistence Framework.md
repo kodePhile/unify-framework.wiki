@@ -6,7 +6,7 @@ The framework allows you to map a Java class and its fields, as an entity defini
 
 Actual database servers are connected to by datasource components using appropriate database dialect components. 
 
-<img src="images/databasecomponents.png" alt="Database Components" width="587" align="center">
+<img src="images/corecomponents/databasecomponents.png" alt="Database Components" width="587" align="center">
 
 Figure 1.0 Database components
 
