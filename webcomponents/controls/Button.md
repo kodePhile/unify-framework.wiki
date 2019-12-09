@@ -2,7 +2,7 @@ A _Button_ is a user interface component that is clicked to initiate some action
 
 Listing 1: Button
 
-```
+```upl
 !ui-button:startBtn caption:$s{Start}
 ```
 
@@ -11,7 +11,7 @@ Listing 1: Button
 
 Listing 2: Button with icon
 
-```
+```upl
 !ui-button:startBtn caption:$s{Start}
     imageSrc:$s{web/images/start.png}
 ```
@@ -21,6 +21,6 @@ Listing 2: Button with icon
 
 ## Attributes
 
-| Name | Description |
-|------|-------------|
-| imageSrc | A _String_ value that specifies the image resource to be used when rendering button. This attribute is optional. |
+| Name | Required | Type | Description |
+|------|----------|------|-------------|
+| imageSrc | true | String | A _String_ value that specifies the image resource to be used when rendering button. This attribute is optional. |
