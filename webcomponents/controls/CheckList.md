@@ -5,7 +5,7 @@ This component binds to a _java.util.List_ value object that contains the keys o
 Listing 1: CheckList
 
 ```upl
-!ui-checkboxlist:workDays
+!ui-checklist:workDays
     caption:$s{Select work days:} binding:workDayList
     list:$s{dayinweeklist}
 ```
