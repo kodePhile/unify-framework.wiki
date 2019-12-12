@@ -8,7 +8,7 @@ Listing 1: DropdownCheckList
 !ui-dropdownchecklist:workingMonths
     caption:$s{Work Month(s):} binding:workingMonthList
     selectAllOption:$s{Select All Months}
-    list:$s{monthinyearlist}
+    list:$s{monthinyearlist} 
     columns:3
 ```
 
