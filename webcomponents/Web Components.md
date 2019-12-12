@@ -6,3 +6,4 @@
 * [CheckList](/tcdng/unify-framework/wiki/CheckList)
 * [DateField](/tcdng/unify-framework/wiki/DateField)
 * [DecimalField](/tcdng/unify-framework/wiki/DecimalField)
+* [DropdownCheckList](/tcdng/unify-framework/wiki/DropdownCheckList)
