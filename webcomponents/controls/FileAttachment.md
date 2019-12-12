@@ -25,6 +25,8 @@ pageBean.setFileAttachments(new FileAttachmentsInfo(FileAttachmentType.IMAGE, 4)
 
 If the _FileAttachmentsInfo_ data object is constructed in fixed mode, the input control then works with a fixed list of file attachment definitions that as set in the data object.
 
+Listing 3: FileAttachment fixed mode 
+
 ```java
 // Fixed mode
 CustomerOnboardingPageBean pageBean = ...
