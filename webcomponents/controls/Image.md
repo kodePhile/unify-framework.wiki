@@ -13,7 +13,7 @@ Listing 1: Image control with static file resource
     style:$s{width:240px;height:420px;}
 ```
 
-<img src="images/webcomponents/controls/image.png" width="240" alt="Image" align="center"> 
+<img src="images/webcomponents/controls/image.png" width="180" alt="Image" align="center"> 
 
 
 Use the _byte[]_ array option where your image is stored in memory.
