@@ -13,5 +13,7 @@
 * [FileUpload](/tcdng/unify-framework/wiki/FileUpload)
 * [Image](/tcdng/unify-framework/wiki/Image)
 * [IntegerField](/tcdng/unify-framework/wiki/IntegerField)
+* [Label](/tcdng/unify-framework/wiki/Label)
+* [MoneyField](/tcdng/unify-framework/wiki/MoneyField)
 
 
