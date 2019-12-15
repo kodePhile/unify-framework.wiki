@@ -6,7 +6,7 @@ Listing 1: DateField
 
 ```upl
 !ui-date:birthDt
-    caption:$s{Date of Birth:}
+    caption:$s{Date of Birth}
     binding:dateOfBirth clearable:false required:true
 ```
 

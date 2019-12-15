@@ -6,11 +6,11 @@ Listing 1: DecimalField
 
 ```upl
 !ui-decimal:gravity
-    caption:$s{Gravity (m/s^2):} binding:gravity
+    caption:$s{Gravity (m/s^2)} binding:gravity
     precision:10 scale:3
 ```
 
-<img src="images/webcomponents/controls/decimalfield.png" alt="DateField" align="center">
+<img src="images/webcomponents/controls/decimalfield.png" alt="DecimalField" align="center">
 
 
 ## Attributes

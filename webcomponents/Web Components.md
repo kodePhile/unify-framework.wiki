@@ -12,5 +12,6 @@
 * [FileDownload](/tcdng/unify-framework/wiki/FileDownload)
 * [FileUpload](/tcdng/unify-framework/wiki/FileUpload)
 * [Image](/tcdng/unify-framework/wiki/Image)
+* [IntegerField](/tcdng/unify-framework/wiki/IntegerField)
 
 
