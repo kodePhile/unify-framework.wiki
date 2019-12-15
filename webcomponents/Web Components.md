@@ -16,5 +16,6 @@
 * [Label](/tcdng/unify-framework/wiki/Label)
 * [MoneyField](/tcdng/unify-framework/wiki/MoneyField)
 * [MultiDynamic](/tcdng/unify-framework/wiki/MultiDynamic)
+* [MultiSelect](/tcdng/unify-framework/wiki/MultiSelect)
 
 
