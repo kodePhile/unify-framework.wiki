@@ -18,7 +18,7 @@ pageBean.setDisclaimer(disclaimer);
 
 <img src="images/webcomponents/controls/label1.png" alt="Label1" align="center">
 
-
+&nbsp;
 Listing 2: Label using caption
 
 ```upl
