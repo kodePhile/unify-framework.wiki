@@ -10,7 +10,7 @@ Listing 1: NameField
     minLen:1 maxLen:24
 ```
 
-<img src="images/webcomponents/controls/namefield.png.png" alt="NameField" align="center">
+<img src="images/webcomponents/controls/namefield.png" alt="NameField" align="center">
 
 
 ## Attributes
