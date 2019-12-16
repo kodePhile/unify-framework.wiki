@@ -22,5 +22,8 @@
 * [Picture](/tcdng/unify-framework/wiki/Picture)
 * [Rack](/tcdng/unify-framework/wiki/Rack)
 * [RadioButtons](/tcdng/unify-framework/wiki/RadioButtons)
+* [SearchField](/tcdng/unify-framework/wiki/SearchField)
+* [SingleSelect](/tcdng/unify-framework/wiki/SingleSelect)
+* [TextArea](/tcdng/unify-framework/wiki/TextArea)
 
 
