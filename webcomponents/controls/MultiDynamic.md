@@ -19,7 +19,7 @@ Listing 1: MultiDynamic
 ```java
 ReportGenerationPageBean pageBean = ...
 
-ArrayList<Input<?>> paramList = new ArrayList<Input<?>>();
+List<Input<?>> paramList = new ArrayList<Input<?>>();
 paramList.add(new StringInput("name", "Name", "!ui-text", true));
 paramList.add(new StringInput("gender", "Gender",
                     "!ui-select list:$s{genderlist} blankOption:$s{}", true) );
