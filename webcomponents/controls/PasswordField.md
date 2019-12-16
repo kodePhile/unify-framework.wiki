@@ -10,7 +10,7 @@ Listing 1: PasswordField
     minLen:6 maxLen:24
 ```
 
-<img src="images/webcomponents/controls/passwordfield.png.png" alt="PasswordField" align="center">
+<img src="images/webcomponents/controls/passwordfield.png" alt="PasswordField" align="center">
 
 
 ## Attributes
