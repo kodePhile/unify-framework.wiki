@@ -5,7 +5,7 @@ The _MessageBoxPanel_ binds to the _com.tcdng.unify.web.ui.data.MessageBox_ obje
 <img src="images/webcomponents/panels/messageboxpanel.png" alt="MessageBoxPanel" align="center">
 
 
-Listing 1: MessageBox Panel
+Listing 1: MessageBox Panel UPL
 
 ```upl
 !ui-messageboxpanel:launchMessageBoxPanel
@@ -16,6 +16,8 @@ Listing 1: MessageBox Panel
     eventHandler:$d{!ui-event event:onclick action:$c{launchAct}}
 !ui-post:launchAct path:$n{/performLaunch}
 ```
+
+Listing 2: Page Controller
 
 ```java
 @ResultMappings({
@@ -65,7 +67,7 @@ public class LaunchRocketController
 
 | Name | Required | Type | Description |
 |------|----------|------|-------------|
-| messageResultPath | false | String | specifies the action path to call when the user clicks on any of the message box buttons. Defaults to the path referenced by the binded _MessageBox_ object’s _resultPath_ property. |
+| messageResultPath | false | String | Specifies the action path to call when the user clicks on any of the message box buttons. Defaults to the path referenced by the binded _MessageBox_ object’s _resultPath_ property. |
 
 
 ## Message Modes

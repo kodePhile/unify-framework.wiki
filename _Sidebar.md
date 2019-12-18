@@ -49,6 +49,7 @@ Unify Framework
     * [DynamicPanel](/tcdng/unify-framework/wiki/DynamicPanel)
     * [MessageBoxPanel](/tcdng/unify-framework/wiki/MessageBoxPanel)
     * [RepeatPanel](/tcdng/unify-framework/wiki/RepeatPanel)
+    * [TabbedPanel](/tcdng/unify-framework/wiki/TabbedPanel)
   * [Layout](/tcdng/unify-framework/wiki/Layout)
     * [Horizontal Layout](/tcdng/unify-framework/wiki/Layout#Horizontal-Layout)
     * [Vertical Layout](/tcdng/unify-framework/wiki/Layout#Vertical-Layout)

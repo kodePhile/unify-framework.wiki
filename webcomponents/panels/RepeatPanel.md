@@ -4,7 +4,7 @@ Adopting a _RepeatPanel_ is ideal when we require summarized information of mult
 
 <img src="images/webcomponents/panels/repeatpanel.png" alt="RepeatPanel" align="center">
 
-Listing 1: Repeat Panel
+Listing 1: Repeat Panel UPL
 
 ```upl
 !ui-repeatpanel:transactionsPanel
@@ -39,6 +39,8 @@ Listing 1: Repeat Panel
 
 !ui-post:detailsAct path:$n{/showChannelDetails}
 ```
+
+Listing 2: Page Bean
 
 ```java
 TransactionsPageBean pageBean = ...
