@@ -32,6 +32,7 @@
 ## Panels
 
 * [Panel](/tcdng/unify-framework/wiki/Panel)
+* [AccordionPanel](/tcdng/unify-framework/wiki/AccordionPanel)
 
 ## Layout
 
