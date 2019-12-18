@@ -2,16 +2,15 @@ A _CheckList_ component is a _ListControl_ that allows a user to one or more ite
 
 This component binds to a _java.util.List_ value object that contains the keys of selected items. The list items are backed by a _ListCommand_ component.
 
-Listing 1: CheckList
+<img src="images/webcomponents/controls/checklist.png" alt="CheckList" align="center">
+
+Listing 1: CheckList UPL
 
 ```upl
 !ui-checklist:workDays
     caption:$s{Select work days:} binding:workDayList
     list:$s{dayinweeklist}
 ```
-
-<img src="images/webcomponents/controls/checklist.png" alt="CheckList" align="center">
-
 
 ## Attributes
 

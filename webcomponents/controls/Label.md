@@ -2,7 +2,9 @@ A _Label_ is a control used for displaying non-editable text in a location on a 
 
 Text to be displayed is gotten from the caption attribute or the _String_ value of the bean property or the container scope attribute the label binds to. 
 
-Listing 1: Label using bean property
+<img src="images/webcomponents/controls/label1.png" alt="Label1" align="center">
+
+Listing 1: Label using bean property UPL
 
 ```upl
 !ui-label:disclaimerLabel
@@ -10,25 +12,23 @@ Listing 1: Label using bean property
     binding:disclaimer
 ```
 
+Listing 2: Contract page bean
+
 ```java
 ContractPageBean pageBean = ...
 String disclaimer = "Not to be used as a medical tricorder in any situation.";
 pageBean.setDisclaimer(disclaimer);
 ```
 
-<img src="images/webcomponents/controls/label1.png" alt="Label1" align="center">
+<img src="images/webcomponents/controls/label2.png" alt="Label2" align="center">
 
-
-Listing 2: Label using caption
+Listing 3: Label using caption UPL
 
 ```upl
 !ui-label:movieLabel
     style:$s{font:italic 28px Arial;}
     caption:$s{The Night the Bridge Fell Down}
 ```
-
-<img src="images/webcomponents/controls/label2.png" alt="Label2" align="center">
-
 
 ## Attributes
 

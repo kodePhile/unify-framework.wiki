@@ -2,7 +2,9 @@ A _MoneyField_ is an input control that is used for capturing or presenting a mo
 
 This component always binds to a _Money_ property.
 
-Listing 1: MoneyField in single currency mode
+<img src="images/webcomponents/controls/moneyfield1.png" alt="MoneyField1" align="center">
+
+Listing 1: MoneyField in single currency mode UPL
 
 ```upl
 !ui-money:frmPettyCash
@@ -10,18 +12,19 @@ Listing 1: MoneyField in single currency mode
     currency:GBP precision:6 scale:2
 ```
 
+Listing 2: Account page bean
+
 ```java
 AccountsPageBean pageBean = ...
 Money pettyCash = ...
 pageBean.setPettyCash(pettyCash);
 ```
 
-<img src="images/webcomponents/controls/moneyfield1.png" alt="MoneyField1" align="center">
-
-
 In multi-currency mode, clicking on the currency button reveals a dropdown window with a list of currencies that a user can choose from. Choosing a currency by selecting any of the items in the currency list hides the dropdown window and sets the _MoneyField_ currency.
 
-Listing 2: MoneyField in multi-currency mode
+<img src="images/webcomponents/controls/moneyfield2.png" alt="MoneyField2" align="center">
+
+Listing 3: MoneyField in multi-currency mode UPL
 
 ```upl
 !ui-money:frmPettyCash
@@ -30,12 +33,11 @@ Listing 2: MoneyField in multi-currency mode
     multiCurrency:true
 ```
 
-<img src="images/webcomponents/controls/moneyfield2.png" alt="MoneyField2" align="center">
-
-
 Having all currencies available as options may not be suitable for certain use cases in practice. In such situations, we can limit the currency options to specific currencies by setting the _listParams_ attribute of the _MoneyField_ to a list of currency codes we want to restrict the user to. 
 
-Listing 3: MoneyField in multi-currency mode with restriction
+<img src="images/webcomponents/controls/moneyfield3.png" alt="MoneyField3" align="center">
+
+Listing 4: MoneyField in multi-currency mode with restriction UPL
 
 ```upl
 !ui-money:frmPettyCash
@@ -44,9 +46,6 @@ Listing 3: MoneyField in multi-currency mode with restriction
     multiCurrency:true
     listParams:$l{GBP USD EUR}
 ```
-
-<img src="images/webcomponents/controls/moneyfield3.png" alt="MoneyField3" align="center">
-
 
 ## Attributes
 

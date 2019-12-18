@@ -1,6 +1,8 @@
 A _DynamicField_ is an input control whose rendered form is determined by the resolved value of its _descriptorBinding_ attribute. The resolved value, discerned at runtime, is a UPL descriptor of a control that will be rendered in position the _DynamicField_. This allows you to change the type of input control displayed based on some business logic at runtime.
 
-Listing 1: DynamicField
+<img src="images/webcomponents/controls/dynamicfield.png" alt="DynamicField" align="center">
+
+Listing 1: DynamicField UPL
 
 ```upl
 !ui-dynamic:collateralReq
@@ -9,16 +11,13 @@ Listing 1: DynamicField
     descriptorBinding:inputControl
 ```
 
-Listing 2: Loan Application Page bean
+Listing 2: Loan Application Page Bean
 
 ```java
 LoanApplicationPage pageBean = ...
 pageBean.setRequirement(RequirementType.OPTIONAL);
 pageBean.setInputControl("!ui-select list:requirementtypelist");
 ```
-
-<img src="images/webcomponents/controls/dynamicfield.png" alt="DynamicField" align="center">
-
 
 ## Attributes
 

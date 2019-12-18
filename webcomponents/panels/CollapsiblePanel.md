@@ -1,6 +1,8 @@
 A _CollapsiblePanel_ allows you to toggle its contents between an expanded state and a collapsed state. In the expanded state the contents of the panel are visible while they are hidden in the collapsed state. The user triggers a toggle by clicking on the toggle control in the panel’s header. The contents of the collapsible panel is the rendering of widgets referenced by the _content_ attribute in its UPL declaration.
 
-Listing 1: Collapsible Panel
+<img src="images/webcomponents/panels/collapsiblepanel.png" alt="CollapsiblePanel" align="center">
+
+Listing 1: Collapsible Panel UPL
 
 ```upl
 !ui-collapsiblepanel:loanCalcPanel
@@ -29,9 +31,6 @@ Listing 1: Collapsible Panel
     caption:$s{Start Date:} binding:startDate
 !ui-button:calcBtn caption:$s{Calculate}
 ```
-
-<img src="images/webcomponents/panels/collapsiblepanel.png" alt="CollapsiblePanel" align="center">
-
 
 ## Attributes
 

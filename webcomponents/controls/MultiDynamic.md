@@ -4,7 +4,9 @@ This component always binds to a _List_ of _Input_ objects where it gets input t
 
 An _Input_ data object that holds a field definition that includes a field name, a field a description, a data type, an input control UPL descriptor and a flag for indicating if a field is mandatory. There is also a value property that holds the value to be rendered by or captured by the field.
 
-Listing 1: MultiDynamic
+<img src="images/webcomponents/controls/multidynamic.png" alt="MultiDynamic" align="center">
+
+Listing 1: MultiDynamic UPL
 
 ```upl
 !ui-multidynamic:reportParams
@@ -15,6 +17,8 @@ Listing 1: MultiDynamic
     eventHandler:$d{!ui-event event:onclick action:$c{generateAct}}
 !ui-post:generateAct path:$n{/generateReport} components:$c{reportParams}
 ```
+
+Listing 2: Report generator page bean
 
 ```java
 ReportGenerationPageBean pageBean = ...
@@ -27,9 +31,6 @@ paramList.add(new DateInput("dob", "Date of Birth", "!ui-date", true));
 paramList.add(new StringInput("tin", "Tax ID", "!ui-text", false));
 pageBean.setReportParamList(paramList);
 ```
-
-<img src="images/webcomponents/controls/multidynamic.png" alt="MultiDynamic" align="center">
-
 
 ## Attributes
 

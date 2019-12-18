@@ -2,16 +2,15 @@ The _WordField_ widget is a text input control that accepts only alphabetic char
 
 This component binds to a _String_ object. 
 
-Listing 1: WordField
+<img src="images/webcomponents/controls/wordfield.png" alt="WordField" align="center">
+
+Listing 1: WordField UPL
 
 ```upl
 !ui-word:frmCapital
     caption:$s{Capital} binding:capital
     minLen:1 maxLen:24 case:UPPER
 ```
-
-<img src="images/webcomponents/controls/wordfield.png" alt="WordField" align="center">
-
 
 ## Attributes
 

@@ -2,16 +2,15 @@ A _PasswordField_ widget is a text input control that is used for securely captu
 
 This control binds to a _String_ object.
 
-Listing 1: PasswordField
+<img src="images/webcomponents/controls/passwordfield.png" alt="PasswordField" align="center">
+
+Listing 1: PasswordField UPL
 
 ```upl
 !ui-password:frmPassword
     caption:$s{Password} binding:password
     minLen:6 maxLen:24
 ```
-
-<img src="images/webcomponents/controls/passwordfield.png" alt="PasswordField" align="center">
-
 
 ## Attributes
 

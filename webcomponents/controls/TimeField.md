@@ -2,16 +2,15 @@ The _TimeField_ is an input field for capturing and displaying time. It has a te
 
 The _TimeField_ component binds to _java.util.Date_ data object. You extract the time components of the _Date_ object using _Calendar_ utilities.
 
-Listing 1: TimeField
+<img src="images/webcomponents/controls/timefield.png" alt="TimeField" align="center">
+
+Listing 1: TimeField UPL
 
 ```upl
 !ui-time:frmStartTime
     caption:$s{Start Time} binding:startTime
     clearable:true
 ```
-
-<img src="images/webcomponents/controls/timefield.png" alt="TimeField" align="center">
-
 
 ## Attributes
 

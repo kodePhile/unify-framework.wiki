@@ -2,7 +2,9 @@ A _DropdownCheckList_ is an input control with a read-only text area and a dropd
 
 This component binds to a _java.util.List_ value object which contains the keys of selected items.
 
-Listing 1: DropdownCheckList
+<img src="images/webcomponents/controls/dropdownchecklist.png" alt="DropdownCheckList" align="center">
+
+Listing 1: DropdownCheckList UPL
 
 ```upl
 !ui-dropdownchecklist:workingMonths
@@ -11,9 +13,6 @@ Listing 1: DropdownCheckList
     list:$s{monthinyearlist} 
     columns:3
 ```
-
-<img src="images/webcomponents/controls/dropdownchecklist.png" alt="DropdownCheckList" align="center">
-
 
 ## Attributes
 

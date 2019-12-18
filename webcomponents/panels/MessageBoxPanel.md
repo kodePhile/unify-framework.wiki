@@ -4,7 +4,6 @@ The _MessageBoxPanel_ binds to the _com.tcdng.unify.web.ui.data.MessageBox_ obje
 
 <img src="images/webcomponents/panels/messageboxpanel.png" alt="MessageBoxPanel" align="center">
 
-
 Listing 1: MessageBox Panel UPL
 
 ```upl

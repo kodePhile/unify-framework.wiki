@@ -2,16 +2,15 @@ The _TextField_ widget is a text input control that allows a user to enter chara
 
 This component binds to a _String_ object. 
 
-Listing 1: TextField
+<img src="images/webcomponents/controls/textfield.png" alt="TextField" align="center">
+
+Listing 1: TextField UPL
 
 ```upl
 !ui-text:frmBookTitle
     caption:$s{Title} binding:bookTitle
     size:32 minLen:1 maxLen:40
 ```
-
-<img src="images/webcomponents/controls/textfield.png" alt="TextField" align="center">
-
 
 ## Attributes
 

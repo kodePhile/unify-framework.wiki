@@ -2,7 +2,9 @@ A _MultiSelect_ widget is a list control that allows a user to select one or mor
 
 This component binds to a _List_ data object that holds the keys of selected items. 
 
-Listing 1: MultiSelect
+<img src="images/webcomponents/controls/multiselect.png" alt="MultiSelect" align="center">
+
+Listing 1: MultiSelect UPL
 
 ```upl
 !ui-multiselect:frmWorkDays
@@ -10,9 +12,6 @@ Listing 1: MultiSelect
     style:$s{height:180px;}
     list:$s{dayinweeklist}
 ```
-
-<img src="images/webcomponents/controls/multiselect.png" alt="MultiSelect" align="center">
-
 
 ## Attributes
 

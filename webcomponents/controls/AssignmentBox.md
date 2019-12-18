@@ -2,7 +2,9 @@ An _AssignmentBox_ is a data multi-control user interface component that allows 
 
 This component binds to a _java.util.List_ value object that contains the keys of selected items.
 
-Listing 1: Assignment Box
+<img src="images/webcomponents/controls/assignmentbox.png" alt="AssignmentBox" width="600" align="center">
+
+Listing 1: Assignment Box UPL
 
 ```upl
 !ui-assignmentbox:privAssignmentBox
@@ -14,9 +16,6 @@ Listing 1: Assignment Box
     unassignCaption:$s{Available Privileges}
     unassignList:privilegenotinlist
 ```
-
-<img src="images/webcomponents/controls/assignmentbox.png" alt="AssignmentBox" width="600" align="center">
-
 
 ## Attributes
 

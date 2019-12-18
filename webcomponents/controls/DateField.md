@@ -2,16 +2,15 @@ The _DateField_ is an input field for capturing and displaying dates. Displayed 
 
 This component binds to _java.util.Date_ data type.
 
-Listing 1: DateField
+<img src="images/webcomponents/controls/datefield.png" alt="DateField" align="center">
+
+Listing 1: DateField UPL
 
 ```upl
 !ui-date:birthDt
     caption:$s{Date of Birth}
     binding:dateOfBirth clearable:false required:true
 ```
-
-<img src="images/webcomponents/controls/datefield.png" alt="DateField" align="center">
-
 
 ## Attributes
 

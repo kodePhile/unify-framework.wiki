@@ -5,14 +5,6 @@ Prior to image selection, if the binding value object is null, the _Picture_ con
 
 This control binds to a _byte[]_ object.
 
-Listing 1: Picture
-
-```upl
-!ui-picture:frmPlanet
-    style:$s{width:180px;height:180px;}
-    binding:planetPhoto
-```
-
 <img src="images/webcomponents/controls/picture1.png" alt="Picture1" align="center">
 
 Figure 1: Default picture on blank binding value
@@ -21,3 +13,10 @@ Figure 1: Default picture on blank binding value
 
 Figure 2: Picture with binding value
 
+Listing 1: Picture UPL
+
+```upl
+!ui-picture:frmPlanet
+    style:$s{width:180px;height:180px;}
+    binding:planetPhoto
+```

@@ -6,7 +6,10 @@ To use a _SearchField_, you need to specify the _SearchProvider_ component that 
 
 This component binds to a Java non-array data type object. 
 
-Listing 1: SearchField
+<img src="images/webcomponents/controls/searchfield.png" alt="SearchField" align="center">
+
+
+Listing 1: SearchField UPL
 
 ```upl
 !ui-search:frmCountryOfDest
@@ -41,9 +44,6 @@ public class CountrySearchProvider extends AbstractDBSearchProvider {
     }
 }
 ```
-
-<img src="images/webcomponents/controls/searchfield.png" alt="SearchField" align="center">
-
 
 ## Attributes
 

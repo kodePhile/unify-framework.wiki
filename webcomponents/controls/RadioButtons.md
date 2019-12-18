@@ -2,16 +2,15 @@ The _RadioButtons_ widget is a list control that allows a user to choose only on
 
 This control binds to a _String_ object which hold the value of the selected radio button.
 
-Listing 1: RadioButtons
+<img src="images/webcomponents/controls/radiobuttons.png" alt="RadioButtons" align="center">
+
+Listing 1: RadioButtons UPL
 
 ```upl
 !ui-radiobuttons:frmGender
     caption:$s{Gender} binding:gender
     list:$s{genderlist}
 ```
-
-<img src="images/webcomponents/controls/radiobuttons.png" alt="RadioButtons" align="center">
-
 
 ## Attributes
 

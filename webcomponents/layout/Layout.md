@@ -8,7 +8,9 @@ There are three basic layouts provided by the framework: the horizontal, vertica
 
 A _HorizontalLayout_ is a tabular layout that arranges child widgets in a single horizontal row.
 
-Listing 1: Horizontal Layout
+<img src="images/webcomponents/layout/horizontallayout.png" alt="HorizontalLayout" align="center">
+
+Listing 1: Horizontal Layout UPL
 
 ```upl
 !ui-panel:bioPanel layout:$d{!ui-horizontal showCaption:true captionSuffix:$s{:}}
@@ -18,14 +20,13 @@ Listing 1: Horizontal Layout
 !ui-integer:age caption:$s{Age} binding:age
 ```
 
-<img src="images/webcomponents/layout/horizontallayout.png" alt="HorizontalLayout" align="center">
-
-
 ## Vertical Layout
 
 A _VerticalLayout_ is a tabular layout that arranges child widgets in a single vertical column.
 
-Listing 2: Vertical Layout
+<img src="images/webcomponents/layout/verticallayout.png" alt="VerticalLayout" align="center">
+
+Listing 2: Vertical Layout UPL
 
 ```upl
 !ui-panel:bioPanel layout:$d{!ui-vertical showCaption:true captionSuffix:$s{:}}
@@ -35,14 +36,13 @@ Listing 2: Vertical Layout
 !ui-integer:age caption:$s{Age} binding:age
 ```
 
-<img src="images/webcomponents/layout/verticallayout.png" alt="VerticalLayout" align="center">
-
-
 ## Grid Layout
 
 A _GridLayout_ is a tabular layout that arranges child widgets in a grid. The number of columns in the grid is determine by the value of the layout’s _columns_ attribute.
 
-Listing 3: Grid Layout
+<img src="images/webcomponents/layout/gridlayout.png" alt="GridLayout" align="center">
+
+Listing 3: Grid Layout UPL
 
 ```upl
 !ui-panel:bioPanel layout:$d{!ui-grid columns:2 showCaption:true captionSuffix:$s{:}}
@@ -51,9 +51,6 @@ Listing 3: Grid Layout
 !ui-name:lastName caption:$s{Last Name} binding:lastName
 !ui-integer:age caption:$s{Age} binding:age
 ```
-
-<img src="images/webcomponents/layout/gridlayout.png" alt="GridLayout" align="center">
-
 
 ## Attributes
 

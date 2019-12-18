@@ -1,6 +1,8 @@
 A _FileDownload_ is a control, rendered as a button, that can be clicked to initiate the download of a file resource from the server.
 
-Listing 1: FileDownload using static resource
+<img src="images/webcomponents/controls/filedownload.png" alt="FileDownload" align="center">
+
+Listing 1: FileDownload using static resource UPL
 
 ```upl
 !ui-filedownload:frmFileDownload
@@ -8,18 +10,17 @@ Listing 1: FileDownload using static resource
     fileSrc:$s{web/downloads/Unify Framework Software Developer Guide.pdf}
 ```
 
-<img src="images/webcomponents/controls/filedownload.png" alt="FileDownload" align="center">
-
-
 The _FileDownload_ control can be binded to a _DownloadFile_ bean property or container scope attribute. With this approach, the _DownloadFile_ data object contains data on the file resource to be downloaded.
  
-Listing 2: FileDownload using bean property
+Listing 2: FileDownload using bean property UPL
 
 ```upl
 !ui-filedownload:certFileDownload
     caption:$s{Download Contract}
     fileBindig:contract
 ```
+
+Listing 3: Contact Page Bean 
 
 ```java
 // Set download file page bean property
@@ -30,13 +31,15 @@ pageBean.setContract(contract);
 
 The _FileDownload_ control can also be wired to a _FileDownloadHandler_ component which handles all file download requests that come from the control. You achieve this by setting the _handler_ attribute of your file download UPL descriptor to the name of the _FileDownloadHandler_ component.
 
-Listing 3: FileDownload using handler component 
+Listing 4: FileDownload using handler component UPL 
 
 ```upl
 !ui-filedownload:chequeImgDownload
     caption:$s{Cheque Image} binding:chequeId
     handler:$s{cheque-downloadhandler}
 ```
+
+Listing 5: Cheque Download Handler 
 
 ```java
 @Component(“cheque-downloadhandler”)

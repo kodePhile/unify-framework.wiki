@@ -4,7 +4,9 @@ The list of items presented in the _SingleSelect_ dropdown window is obtained fr
 
 This component binds to a Java non-array data type object. 
 
-Listing 1: SingleSelect
+<img src="images/webcomponents/controls/singleselect.png" alt="SearchField" align="center">
+
+Listing 1: SingleSelect UPL
 
 ```upl
 !ui-select:frmCar
@@ -12,7 +14,7 @@ Listing 1: SingleSelect
     list:$s{carlist} blankOption:$s{}
 ```
 
-Listing 2: Car listable class
+Listing 2: Car Listable class
 
 ```java
 public class Car implements Listable {
@@ -58,9 +60,6 @@ public class CarListCommand extends AbstractListCommand {
     }
 }
 ```
-
-<img src="images/webcomponents/controls/singleselect.png" alt="SearchField" align="center">
-
 
 ## Attributes
 

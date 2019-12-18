@@ -2,7 +2,9 @@ A _Rack_ control is a specialized _Table_ widget that allows a user to change th
 
 Like a _Table_, a _Rack_ binds to a _List_ data object. The items in the binded list are reordered as the user performs shift operations in the rendered Rack on the web client.
 
-Listing 1: Rack
+<img src="images/webcomponents/controls/rack.png" alt="Rack" align="center">
+
+Listing 1: Rack UPL
 
 ```upl
 !ui-rack:movieRack
@@ -64,9 +66,6 @@ movieList.add(new Movie("Comedy, Romance", "Rule No. 1",
             "1:15PM, 4:15PM"));
 pageBean.setMovieList(movieList);
 ```
-
-<img src="images/webcomponents/controls/rack.png" alt="Rack" align="center">
-
 
 ## Attributes
 

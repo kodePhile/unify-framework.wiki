@@ -2,16 +2,15 @@ An _IntegerField_ is an input field for capturing and displaying integer values.
 
 This component binds to Java integer data types including _Byte_, _Short_, _Integer_ and _Long_.
 
-Listing 1: IntegerField
+<img src="images/webcomponents/controls/integerfield.png" alt="IntegerField" align="center">
+
+Listing 1: IntegerField UPL
 
 ```upl
 !ui-integer:frmPopulationCount
     caption:$s{Population Count} binding:populationCount
     precision:14 useGrouping:true
 ```
-
-<img src="images/webcomponents/controls/integerfield.png" alt="IntegerField" align="center">
-
 
 ## Attributes
 

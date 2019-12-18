@@ -2,7 +2,9 @@ A _CheckBox_ is a user interface component that allows a user to make one of two
 
 _CheckBox_ is a data transfer control and is always binded to a _Boolean_ object. The value of the _Boolean_ object determines the state of the _CheckBox_ and vice-versa.
 
-Listing 1: CheckBox
+<img src="images/webcomponents/controls/checkbox.png" alt="CheckBox" align="center">
+
+Listing 1: CheckBox UPL
 
 ```upl
 !ui-checkbox:calcInterest
@@ -11,9 +13,6 @@ Listing 1: CheckBox
     eventHandler:$d{!ui-event event:onchange action:$c{clearRateAct}}
 !ui-clear:clearRateAct components:$c{rate}
 ```
-
-<img src="images/webcomponents/controls/checkbox.png" alt="CheckBox" align="center">
-
 
 ## Attributes
 

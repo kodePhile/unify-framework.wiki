@@ -4,7 +4,9 @@ This control always binds to an _UploadFile[]_ page bean property which will hol
 
 In normal mode, selected files can be uploaded to the server by clicking on the 'Upload' button element of the control.
 
-Listing 1: FileUpload in normal mode
+<img src="images/webcomponents/controls/fileupload1.png" alt="FileUpload1" align="center">
+
+Listing 1: FileUpload in normal mode UPL
 
 ```upl
 !ui-fileupload:frmPhotos
@@ -13,12 +15,11 @@ Listing 1: FileUpload in normal mode
     uploadPath:$n{/uploadPhotos}
 ```
 
-<img src="images/webcomponents/controls/fileupload1.png" alt="FileUpload1" align="center">
-
-
 If the control’s _selectOnly_ attribute is set to false the control operates in a different mode where the Upload button element is not visible. Here files are uploaded by some other page action that references the file upload control in a post or submit action.
- 
-Listing 2: FileUpload in select-only mode
+
+<img src="images/webcomponents/controls/fileupload2.png" alt="FileUpload2" align="center">
+
+Listing 2: FileUpload in select-only mode UPL
 
 ```upl
 !ui-fileupload:frmPhotos
@@ -29,9 +30,6 @@ Listing 2: FileUpload in select-only mode
     eventHandler:$d{!ui-event event:onclick action:$c{submitAct}}
 !ui-post:submitAct path:$n{/submitForm} components:$c{frmPhotos ...}
 ```
-
-<img src="images/webcomponents/controls/fileupload2.png" alt="FileUpload2" align="center">
-
 
 ## Attributes
 

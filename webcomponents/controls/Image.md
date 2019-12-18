@@ -5,7 +5,9 @@ The _Image_ widget is a control that allows us to embed an image within a page. 
 
 The static file resource option has a precedence over the two other image source options.
 
-Listing 1: Image control with static file resource
+<img src="images/webcomponents/controls/image.png" width="180" alt="Image" align="center"> 
+
+Listing 1: Image control with static file resource UPL
 
 ```upl
 !ui-image:profileImg
@@ -13,18 +15,17 @@ Listing 1: Image control with static file resource
     style:$s{width:240px;height:420px;}
 ```
 
-<img src="images/webcomponents/controls/image.png" width="180" alt="Image" align="center"> 
-
-
 Use the _byte[]_ array option where your image is stored in memory.
  
-Listing 2: Image control using byte array
+Listing 2: Image control using byte array UPL
 
 ```upl
 !ui-image:profileImg
     binding:profileImage
     style:$s{width:240px;height:420px;}
 ```
+ 
+Listing 3: Profile page bean using byte array
 
 ```java
 ProfilePageBean pageBean = ...
@@ -34,13 +35,15 @@ pageBean.setProfileImage(profileImg);
 
 The _ImageGenerator_ option is useful when you want to generate images, to be embedded in a page, on the fly. 
  
-Listing 3: Image control using image generator
+Listing 4: Image control using image generator UPL
 
 ```upl
 !ui-image:profileImg
     binding:imageGenerator
     style:$s{width:240px;height:420px;}
 ```
+ 
+Listing 5:  Profile page bean using image generator
 
 ```java
 ProfilePageBean pageBean = ...

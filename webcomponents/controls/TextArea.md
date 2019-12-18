@@ -2,16 +2,15 @@ A _TextArea_ is a text input control that allows a user enter multiple lines of 
 
 This component binds to a _String_ object. 
 
-Listing 1: TextArea
+<img src="images/webcomponents/controls/textarea.png" alt="TextArea" align="center">
+
+Listing 1: TextArea UPL
 
 ```upl
 !ui-textarea:frmNotes
     caption:$s{Notes} binding:notes
     rows:6 columns:32
 ```
-
-<img src="images/webcomponents/controls/textarea.png" alt="TextArea" align="center">
-
 
 ## Attributes
 

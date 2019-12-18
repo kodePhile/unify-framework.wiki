@@ -2,16 +2,15 @@ A _DecimalField_ is an input field for capturing and displaying decimal values. 
 
 This component binds to decimal data types including _Double_, _Float_ and _BigDecimal_.
 
-Listing 1: DecimalField
+<img src="images/webcomponents/controls/decimalfield.png" alt="DecimalField" align="center">
+
+Listing 1: DecimalField UPL
 
 ```upl
 !ui-decimal:gravity
     caption:$s{Gravity (m/s^2)} binding:gravity
     precision:10 scale:3
 ```
-
-<img src="images/webcomponents/controls/decimalfield.png" alt="DecimalField" align="center">
-
 
 ## Attributes
 

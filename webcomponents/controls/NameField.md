@@ -2,16 +2,15 @@ The _NameField_ widget is a text input control that accepts only characters that
 
 This component binds to a _String_ object. 
 
-Listing 1: NameField
+<img src="images/webcomponents/controls/namefield.png" alt="NameField" align="center">
+
+Listing 1: NameField UPL
 
 ```upl
 !ui-name:frmFirstName
     caption:$s{First Name} binding:firstName
     minLen:1 maxLen:24
 ```
-
-<img src="images/webcomponents/controls/namefield.png" alt="NameField" align="center">
-
 
 ## Attributes
 

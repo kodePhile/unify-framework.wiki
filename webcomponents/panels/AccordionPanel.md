@@ -4,7 +4,9 @@ The sections in an accordion panel are determined by the widgets specified at th
 
 For this component, the UPL attributes _layout_, _cascade_ and _space_ are ignored.
 
-Listing 1: Accordion Panel
+<img src="images/webcomponents/panels/accordionpanel.png" alt="AccordionPanel" align="center">
+
+Listing 1: Accordion Panel UPL
 
 ```upl
 !ui-accordionpanel:bookPreviewPanel
@@ -20,6 +22,3 @@ Listing 1: Accordion Panel
     style:$s{font-style:italic;}
     caption:$s{Chapter 3} binding:chapter2Text   
 ```
-
-
-<img src="images/webcomponents/panels/accordionpanel.png" alt="AccordionPanel" align="center">
