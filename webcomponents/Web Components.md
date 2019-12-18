@@ -35,6 +35,7 @@
 * [AccordionPanel](/tcdng/unify-framework/wiki/AccordionPanel)
 * [CollapsiblePanel](/tcdng/unify-framework/wiki/CollapsiblePanel)
 * [DynamicPanel](/tcdng/unify-framework/wiki/DynamicPanel)
+* [MessageBoxPanel](/tcdng/unify-framework/wiki/MessageBoxPanel)
 
 ## Layout
 

@@ -47,6 +47,7 @@ Unify Framework
     * [AccordionPanel](/tcdng/unify-framework/wiki/AccordionPanel)
     * [CollapsiblePanel](/tcdng/unify-framework/wiki/CollapsiblePanel)
     * [DynamicPanel](/tcdng/unify-framework/wiki/DynamicPanel)
+    * [MessageBoxPanel](/tcdng/unify-framework/wiki/MessageBoxPanel)
   * [Layout](/tcdng/unify-framework/wiki/Layout)
     * [Horizontal Layout](/tcdng/unify-framework/wiki/Layout#Horizontal-Layout)
     * [Vertical Layout](/tcdng/unify-framework/wiki/Layout#Vertical-Layout)
