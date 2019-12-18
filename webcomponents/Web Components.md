@@ -36,6 +36,7 @@
 * [CollapsiblePanel](/tcdng/unify-framework/wiki/CollapsiblePanel)
 * [DynamicPanel](/tcdng/unify-framework/wiki/DynamicPanel)
 * [MessageBoxPanel](/tcdng/unify-framework/wiki/MessageBoxPanel)
+* [RepeatPanel](/tcdng/unify-framework/wiki/RepeatPanel)
 
 ## Layout
 

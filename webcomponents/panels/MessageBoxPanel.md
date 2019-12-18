@@ -2,6 +2,9 @@ A _MessageBoxPanel_ displays a message in a panel with an icon indicating the ty
 
 The _MessageBoxPanel_ binds to the _com.tcdng.unify.web.ui.data.MessageBox_ object whose properties caption and message hold the caption of the message box panel and the message to be presented respectively. Other properties, _messageMode_ and _messageIcon_, determine the available option buttons and message icon presented. The optional _resultPath_ property allows you to set the action path of _PageController_ method that will handle any of the options clicked by the user. The values of these properties are set using the appropriate _MessageBox_ constructors.
 
+<img src="images/webcomponents/panels/messageboxpanel.png" alt="MessageBoxPanel" align="center">
+
+
 Listing 1: MessageBox Panel
 
 ```upl
@@ -30,8 +33,8 @@ public class LaunchRocketController
         if (detectAnomaly()) {
             LaunchRocketPageBean pageBean = getPageBean();
             MessageBox confirmMessageBox = new MessageBox(MessageIcon.WARNING,
-                    MessageMode.YES_NO, "Probe Launch",
-                    "Spatial anomaly detected off Bajor. Proceed with launch anyway?");
+                MessageMode.YES_NO, "Probe Launch",
+                "Spatial anomaly detected off Bajor. Proceed with launch anyway?");
             pageBean.setConfirmMessageBox(confirmMessageBox);
             return "showconfirmlaunch";
         }
@@ -57,9 +60,6 @@ public class LaunchRocketController
     ...
 }
 ```
-
-<img src="images/webcomponents/panels/messageboxpanel.png" alt="MessageBoxPanel" align="center">
-
 
 ## Attributes
 
