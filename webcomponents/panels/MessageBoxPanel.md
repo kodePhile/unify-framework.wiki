@@ -83,10 +83,10 @@ public class LaunchRocketController
 
 | Name | Description |
 |------|-------------|
-| MessageIcon.INFO | A constant that displays an icon indicating information in the message box. |
-| MessageIcon.WARNING | A constant that displays an icon indicating a warning message in the message box. |
-| MessageIcon.ERROR | A constant that displays an icon indicating an error message in the message box. |
-| MessageIcon.QUESTION | <img src="images/webcomponents/panels/msg_question.png" alt="Question" align="left"> A constant that displays an icon indicating a question in the message box. |
+| MessageIcon.INFO | <img src="images/webcomponents/panels/msg_info.png" alt="Info" width="32" align="left"> A constant that displays an icon indicating information in the message box. |
+| MessageIcon.WARNING | <img src="images/webcomponents/panels/msg_warning.png" alt="Warning" width="32" align="left"> A constant that displays an icon indicating a warning message in the message box. |
+| MessageIcon.ERROR | <img src="images/webcomponents/panels/msg_error.png" alt="Error" width="32" align="left"> A constant that displays an icon indicating an error message in the message box. |
+| MessageIcon.QUESTION | <img src="images/webcomponents/panels/msg_question.png" alt="Question" width="32" align="left"> A constant that displays an icon indicating a question in the message box. |
 
 
 ## Message Result
