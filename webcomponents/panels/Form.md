@@ -1,12 +1,12 @@
 A _Form_ is a container widget that contains multiple fields used to enter data. The fields are different types of input widgets that allow the user to enter various types of data depending on the nature of the information being captured. For instance, in a form to capture a person’s bio, we have text fields for capturing first name and last name, a date field for capturing date of birth and a decimal field for capturing the person’s height. Each field has a label that tells the user what the field is for and the nature of input content expected.
 
+<img src="images/webcomponents/panels/form.png" alt="Form" align="center">
+
 The framework adopts a model for _Form_ components where the input fields are grouped in sections with each section having a label that indicates the inherent characteristics of fields that are grouped under it. This is especially useful when your form has a multitude of fields and you want to make data capture simpler and presentation much more organized. The state of each section can be controlled independently allowing your program to determine the state of a group of fields by section. For instance, you may want to disable a section of your form from user input based on the user’s current system privileges. This is a useful feature, for instance, when you want to manage how multiple user groups access a form at different stages of a business process or workflow.
 
 As with any type of data capture, you would want to ensure the correctness of the data captured at the form level. A _Form_ provides visual cues that inform the user on the necessity and validity of input each input value. This is acheived by the framework’s validation mechanism using associated validation components and associated UPL attributes of the form’s input fields.
 
 To capture data using a _Form_ component, you have to bind its UPL declaration to a data object property of the backing _PageBean_. The data object will have its own propeties, with appropriate setters and getters, which the form fields will bind to. So all data captured on a form is transfered to one data object.
-
-<img src="images/webcomponents/panels/form.png" alt="Form" align="center">
 
 Listing 1: Form UPL
 
