@@ -14,7 +14,7 @@ Unify Framework
   * [Notification Framework](Notification-Framework)
   * [Report Generation Framework](Report-Generation-Framework)
 * [Web Components](/tcdng/unify-framework/wiki/Web-Components)
-  * Controls
+  * [Basic Widgets](/tcdng/unify-framework/wiki/BasicWidget)
     * [AssignmentBox](/tcdng/unify-framework/wiki/AssignmentBox)
     * [Button](/tcdng/unify-framework/wiki/Button)
     * [CheckBox](/tcdng/unify-framework/wiki/CheckBox)
@@ -44,7 +44,8 @@ Unify Framework
     * [TextField](/tcdng/unify-framework/wiki/TextField)
     * [TimeField](/tcdng/unify-framework/wiki/TimeField)
     * [WordField](/tcdng/unify-framework/wiki/WordField)
-  * [Panels](/tcdng/unify-framework/wiki/Panel)
+  * [Container Widgets](/tcdng/unify-framework/wiki/ContainerWidget)
+    * [Panel](/tcdng/unify-framework/wiki/Panel)
     * [AccordionPanel](/tcdng/unify-framework/wiki/AccordionPanel)
     * [CollapsiblePanel](/tcdng/unify-framework/wiki/CollapsiblePanel)
     * [DynamicPanel](/tcdng/unify-framework/wiki/DynamicPanel)
