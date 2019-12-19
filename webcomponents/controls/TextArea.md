@@ -22,3 +22,4 @@ Listing 1: TextArea UPL
 | maxLen | false | Integer | Specifies the maximum number of characters this control can accept. This attribute restricts the number of characters that can be input by the user. It is also checked during page validation. |
 | wordWrap | false | Boolean | Indicates whether input text should be automatically wrapped when character count of a row exceeds the text area columns. Defaults to 'true'. |
 | scrollToEnd | false | Boolean | Indicates whether text area window should be scrolled to make the last text row visible any time the control is rendered. Defaults to 'false'. |
+| required | false | Boolean | Indicates if an input value for this control is required. It is taken into consideration during form validation. Defaults to 'false'. |

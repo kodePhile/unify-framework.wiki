@@ -20,3 +20,4 @@ Listing 1: DecimalField UPL
 | scale | false | Integer | Specifies the maximum number of digits after the decimal point. |
 | acceptNegative | false | Boolean | Determines if a negative input value is allowed. This attribute defaults to false. |
 | useGrouping | false | Boolean | Indicates grouping of the input value’s digits based on the current user session locale. This attribute to false. |
+| required | false | Boolean | Indicates if an input value for this control is required. It is taken into consideration during form validation. Defaults to 'false'. |

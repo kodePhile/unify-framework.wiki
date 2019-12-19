@@ -22,3 +22,4 @@ Listing 1: NameField UPL
 | underscore | false | Boolean | Indicates if the name field control should accept the underscore character (_). Defaults to 'false'. |
 | dollar | false | Boolean | Indicates if the name field control should accept the dollar character ($). Defaults to 'false'. |
 | period | false | Boolean | Indicates if the name field control should accept the period character (.). Defaults to 'false'. |
+| required | false | Boolean | Indicates if an input value for this control is required. It is taken into consideration during form validation. Defaults to 'false'. |

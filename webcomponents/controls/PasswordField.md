@@ -19,3 +19,4 @@ Listing 1: PasswordField UPL
 | minLen | false | Integer | Specifies the minimum number of characters for control. The length of input text is checked during page validation only. |
 | maxLen | false | Integer | Specifies the maximum number of characters this control can accept. This attribute restricts the maximum number of characters input by the user. It is also checked during page validation. |
 | autocomplete | false | Boolean | Indicates if the password field can be automatically populated by the client password manager. Defaults to 'false' |
+| required | false | Boolean | Indicates if an input value for this control is required. It is taken into consideration during form validation. Defaults to 'false'. |

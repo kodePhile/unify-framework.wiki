@@ -18,3 +18,4 @@ Listing 1: DateField UPL
 |------|----------|------|-------------|
 | size | false | Integer | Size of the input field in character columns. |
 | clearable | false | Boolean | Determines whether the _DateField_ value can be cleared. If set to true it enables the _Clear_ button in the date picker. If false, the _Clear_ button is disabled. This attribute defaults to false. |
+| required | false | Boolean | Indicates if an input value for this control is required. It is taken into consideration during form validation. Defaults to 'false'. |

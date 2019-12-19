@@ -19,4 +19,5 @@ Listing 1: TextField UPL
 | size | false | Integer | Specifies the visible number of character columns that the text field should have. |
 | minLen | false | Integer | Specifies the minimum number of characters for control. The length of input text is checked during page validation only. |
 | maxLen | false | Integer | Specifies the maximum number of characters this control can accept. This attribute restricts the maximum number of characters input by the user. It is also checked during page validation. |
-| case | false | String | Specifies if all input characters should be set to upper case or lower case characters. It can be set to either UPPER or LOWER.  |
+| case | false | String | Specifies if all input characters should be set to upper case or lower case characters. It can be set to either UPPER or LOWER. |
+| required | false | Boolean | Indicates if an input value for this control is required. It is taken into consideration during form validation. Defaults to 'false'. |

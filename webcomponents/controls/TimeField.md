@@ -18,3 +18,4 @@ Listing 1: TimeField UPL
 |------|----------|------|-------------|
 | clearable | false | Boolean | Indicates whether the _TimeField_ value can be cleared. If set to true it enables the 'Clear' button in the _TimeField_ dropdown, otherwise the button is disabled. Defaults to 'false'. |
 | buttunImgSrc | false | String | Specifies the image resource to use as the _TimeField_ button icon. Defaults to $t{images/clock.png} |
+| required | false | Boolean | Indicates if an input value for this control is required. It is taken into consideration during form validation. Defaults to 'false'. |
