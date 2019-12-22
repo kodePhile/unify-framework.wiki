@@ -8,9 +8,40 @@ A descriptor is a string that begins with the exclamation symbol ‘!’ followed by
 
 ## UPL Component
 
-A UPL component is a specialized _UnifyComponent_ that can be declared with a UPL descriptor. UPL components must implement the _UplComponent_ interface  and can have a set of one or more attributes, called UPL attributes, that determine the nature of the component. UPL attributes are defined using the _@UplAttributes_ and _@UplAttribute_ annotations.
+A UPL component is a specialized _UnifyComponent_ that can be declared with a UPL descriptor. UPL components must implement the _UplComponent_ interface  and can have a set of one or more attributes, called UPL attributes, that determine the nature of the component. UPL attributes are defined using the _@UplAttributes_ and _@UplAttribute_ annotations. The framework provided a convenient _AbstractUplComponent_ class that you can extend to implement new UPL components.
+
+Listing 1: UPL Component Example
+
+```java
+@Component("ui-box")
+@UplAttributes({
+    @UplAttribute(name = "width", type = int.class),
+    @UplAttribute(name = "height", type = int.class),
+    @UplAttribute(name = "caption", type = String.class)})
+public class Box extends AbstractUplComponent {
+    ...
+    public String getCaption() throws UnifyException {
+        return getUplAttribute(String.class, "caption");
+    }
+
+    public int getWidth() throws UnifyException {
+        return getUplAttribute(int.class, "width");
+    }
+
+    public int getHeight() throws UnifyException {
+        return getUplAttribute(int.class, "height");
+    }
+}
+```
 
 Generally, UPL components are non-singletons and each instance composition is based on a specific locale. A UPL component instance can be obtained directly from the _UnifyContainer_ instance or indirectly using the _UnifyComponentContext_ object. Both objects have the _getUplComponent()_ method that allows us to pass the UPL component descriptor of the component we are interested in and its locale. We also set whether the returned instance should be cached for reuse or not.
+
+Listing 2: Get UPL Component Instance Example
+
+```java
+Box box = (Box) getUplComponent(getSessionLocale(),
+        "!ui-box caption:$s{Mile 2} width:200 height:50", false);
+```
 
 ## UPL Document
 
