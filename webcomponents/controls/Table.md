@@ -199,9 +199,9 @@ public class SolarSystemPageController
 
 | Name | Required | Type | Description |
 |------|----------|------|-------------|
-| components | true | UplElementReferences | Specifies the IDs of the components to be used for rendering the table columns. Set using the components tag $c{}.   |
-| selDependentList | false | UplElementReferences | Specifies the IDs of the components, on the same page with the _Table_,  that are enabled only when a row is selected. Basically used when we want to automatically disable related controls when the content of a _Table_ control is empty. Set using the components tag $c{}.  |
-| multiSelDependentList | false | UplElementReferences | Specifies the IDs of the components, on the same page with the _Table_,  that are enabled only when at least one or more rows are selected. Basically used when we want to automatically disable related controls when the is no multi-selected item in a _Table_ control. Set using the components tag $c{}. |
+| components | true | UplReferences | Specifies the IDs of the components to be used for rendering the table columns. Set using the components tag $c{}.   |
+| selDependentList | false | UplReferences | Specifies the IDs of the components, on the same page with the _Table_,  that are enabled only when a row is selected. Basically used when we want to automatically disable related controls when the content of a _Table_ control is empty. Set using the components tag $c{}.  |
+| multiSelDependentList | false | UplReferences | Specifies the IDs of the components, on the same page with the _Table_,  that are enabled only when at least one or more rows are selected. Basically used when we want to automatically disable related controls when the is no multi-selected item in a _Table_ control. Set using the components tag $c{}. |
 | rowEventHandler | false | EventHandler[] | Specifies event handlers for events that are triggered on a table row. Set using a list of descriptor tags $d{}. |
 | bodyStyle | false | String | Specifies styling to be applied to the table body. |
 | selectBinding | false | String | Specifies which list item boolean property that multi-select checkbox column should bind to. |
