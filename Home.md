@@ -8,5 +8,6 @@ The framework aims to avoid the mishmash of varying technologies by providing a 
 
 * [Unify Container](/tcdng/unify-framework/wiki/Unify-Container)
 * [Unify Component](/tcdng/unify-framework/wiki/Unify-Component)
+* [Unify Page Language](/tcdng/unify-framework/wiki/Unify-Page-Language)
 * [Core Components](/tcdng/unify-framework/wiki/Core-Components)
 * [Web Components](/tcdng/unify-framework/wiki/Web-Components)

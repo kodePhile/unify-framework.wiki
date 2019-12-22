@@ -3,6 +3,7 @@ Unify Framework
 
 * [Unify Container](/tcdng/unify-framework/wiki/Unify-Container)
 * [Unify Component](/tcdng/unify-framework/wiki/Unify-Component)
+* [Unify Page Language](/tcdng/unify-framework/wiki/Unify-Page-Language)
 * [Core Components](/tcdng/unify-framework/wiki/Core-Components)
   * [Persistence Framework with ORM](Persistence-Framework)
   * [Transaction Management](Transaction-Management)
