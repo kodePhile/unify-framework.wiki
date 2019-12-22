@@ -39,7 +39,7 @@ Unify Framework
     * [RadioButtons](/tcdng/unify-framework/wiki/RadioButtons)
     * [SearchField](/tcdng/unify-framework/wiki/SearchField)
     * [SingleSelect](/tcdng/unify-framework/wiki/SingleSelect)
-    * Table
+    * [Table](/tcdng/unify-framework/wiki/Table)
     * [TextArea](/tcdng/unify-framework/wiki/TextArea)
     * [TextField](/tcdng/unify-framework/wiki/TextField)
     * [TimeField](/tcdng/unify-framework/wiki/TimeField)

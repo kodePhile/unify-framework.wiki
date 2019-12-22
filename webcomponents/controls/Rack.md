@@ -44,7 +44,7 @@ public class Movie {
 }
 ```
 
-Listing 3: Movie page bean
+Listing 3: Movie page controller
 
 ```java
 MoviePageBean pageBean = ...
@@ -69,4 +69,4 @@ pageBean.setMovieList(movieList);
 
 ## Attributes
 
-See Table#Attributes
+See [Table](/tcdng/unify-framework/wiki/Table#Attributes).
