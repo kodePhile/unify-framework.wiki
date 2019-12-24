@@ -2,9 +2,13 @@ The _PageController_ is a web component that receives user action requests origi
 
 <img src="images/webcomponents/controllers/pagecontroller.png" alt="PageController" align="center">
 
+Figure 1: Page Controller Components
+
 A web client accesses a page controller action by constructing a correct client request URL string. A combination of the page controller name and the action name (the method name) form the trailing part of the request URL. For instance if we have a request URL “http://10.200.100.10/bankingapp/retail/accounts/openAccount” the system would retrieve a _PageController_  with name “/retail/accounts” and invoke the controller method with name “openAccount”. As noted earlier, the _openAccount()_ method must be marked with the @Action annotation and must have the correct signature.
 
 <img src="images/webcomponents/controllers/urlbreakdown.png" alt="URLBreakdown" width="560" align="center">
+
+Figure 2: URL Breakdown
 
 ## Result Mappings
 
