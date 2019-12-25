@@ -60,4 +60,5 @@ Unify Framework
     * [Grid Layout](/tcdng/unify-framework/wiki/Layout#Grid-Layout)
   * [Controllers](/tcdng/unify-framework/wiki/Controllers)
     * [PageController](/tcdng/unify-framework/wiki/PageController)
+    * [ResourceController](/tcdng/unify-framework/wiki/ResourceController)
   

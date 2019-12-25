@@ -52,6 +52,7 @@
 
 ## Controllers
 * [PageController](/tcdng/unify-framework/wiki/PageController)
+* [ResourceController](/tcdng/unify-framework/wiki/ResourceController)
 
 
 
