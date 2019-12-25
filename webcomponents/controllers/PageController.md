@@ -134,3 +134,117 @@ A _PageController_ must be binded to a page-defining UPL template. A UPL templat
 We bind a page controller to a UPL template by annotating the controller with the _@UplBinding_ annotation with its value element set to the relative path of the target UPL template file. UPL templates can also be binded through inheritance which applies when a page controller extends another page controller that already has a UPL binding. In this scenario, the resulting page definition of a page controller is a cummulative merge of all UPL templates bound to the page controller and all preceding super classes. Page elements defined in a subclass controller page definition automatically override similarly named elements in the page definitions bound to its super classes.
 
 At runtime, _Page_ object is created based on the resolved UPL definitions obtained from UPL templates binded to a page controller and its super classes. The _Page_ object represents the state of the page presented on the client device. It contains instances of all user interface components as defined in the resolved UPL definitions. Also, the _Page_ is a session object that resides in the user session context and its state can be manipulated by convenient methods when you extend the _AbstractPageController_ class.
+
+## Implementing  a PageController
+
+When implementing a _PageController_, it is recommended that you extend the _AbstractPageController_ class using an appropriate implementation of a _PageBean_. The _AbstractPageController_ class is a convenient base class with full implementation of the _PageController_ interface. It provides a rich set of protected methods that allow for obtaining references to the session page bean, page elements, setting the visual state of page elements, setting document and page attributes, showing or hiding page popups, setting off user hints and handling basic request commands.
+
+<img src="images/webcomponents/controllers/simplecalculator.png" alt="SimpleCalculator" align="center">
+
+Figure 3: Simple calculator
+
+Listing 1: Simple calculator page bean.
+
+```java
+public class SimpleCalculatorPageBean extends AbstractPageBean {
+
+    private BigDecimal number1;
+
+    private BigDecimal number2;
+
+    private BigDecimal result;
+
+    private String message;
+
+    ... (getters/setters)
+
+}
+```
+
+Listing 2 Simple calculator UPL
+
+```upl
+//Simple calculator UPL
+!ui-document caption:$s{Simple Calculator} components:$c{basePanel}
+
+!ui-panel:basePanel layout:$d{!ui-vertical style:$s{padding-left:4px;}}
+    components:$c{simpleCalculatorPanel actionPanel}
+
+//Input and result panel
+!ui-panel:simpleCalculatorPanel
+    layout:$d{!ui-vertical captionSuffix:$s{:} showCaption:true}
+    components:$c{number1 number2 result hint}
+
+!ui-decimal:number1 caption:$s{First Number} binding:number1
+    focus:true
+!ui-decimal:number2 caption:$s{Second Number} binding:number2
+!ui-decimal:result caption:$s{Result} binding:result
+!ui-label:hint style:$s{font-weight:bold;} binding:message
+
+//Action panel
+!ui-panel:actionPanel layout:$d{!ui-horizontal}  
+    components:$c{addBtn subBtn}
+!ui-button:addBtn caption:$s{Add} 
+    eventHandler:$d{!ui-event event:onclick action:$c{addAct}}
+!ui-button:subBtn caption:$s{Subtract}
+    eventHandler:$d{!ui-event event:onclick action:$c{subAct}}
+
+//Actions
+!ui-post:addAct path:$n{/add} components:$c{number1 number2}
+!ui-post:subAct path:$n{/subtract} components:$c{number1 number2}
+```
+
+Listing 3: Simple calculator page controller.
+
+```java
+@Component(name = "/simplecalculator")
+@UplBinding("simplecalculator.upl")
+@ResultMappings({
+    @ResultMapping(name = "refresh",
+    response = { "!refreshpanelresponse panels:$l{simpleCalculatorPanel}" }) })
+public class SimpleCalculatorPageController
+    extends AbstractPageController<SimpleCalculatorPageBean> {
+
+    public SimpleCalculatorPageController() {
+        super(SimpleCalculatorPageBean.class);
+    }
+
+    @Action
+    public String add() throws UnifyException {
+        SimpleCalculatorPageBean pageBean = getPageBean();
+        // Perform addition
+        BigDecimal firstNumber = pageBean.getNumber1();
+        BigDecimal secondNumber = pageBean.getNumber2();
+        BigDecimal result = firstNumber.add(secondNumber);
+
+        // Set result
+        pageBean.setResult(result);
+        pageBean.setMessage("Added second number from first number.");
+
+        // Refresh calculator panel
+        return "refresh";
+    }
+
+    @Action
+    public String subtract() throws UnifyException {
+        SimpleCalculatorPageBean pageBean = getPageBean();
+        // Perform subtraction
+        BigDecimal firstNumber = pageBean.getNumber1();
+        BigDecimal secondNumber = pageBean.getNumber2();
+        BigDecimal result = firstNumber.subtract(secondNumber);
+
+        // Set result
+        pageBean.setResult(result);
+        pageBean.setMessage("Subtracted second number from first number.");
+
+        // Refresh calculator panel
+        return "refresh";
+    }
+
+    @Override
+    protected void onIndexPage() throws UnifyException {
+        // Set result field state to non-editable
+        setPageWidgetEditable("result", false);
+    }
+}
+```
