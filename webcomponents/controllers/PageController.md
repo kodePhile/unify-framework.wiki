@@ -219,7 +219,7 @@ public class SimpleCalculatorPageController
 
         // Set result
         pageBean.setResult(result);
-        pageBean.setMessage("Added second number from first number.");
+        pageBean.setMessage("Added second number to first number.");
 
         // Refresh calculator panel
         return "refresh";
