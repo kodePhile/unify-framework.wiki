@@ -10,11 +10,11 @@ The container manages components as singletons or non-singletons depending on ho
 |------|----------|-------------|
 | application.code | true | The container application code. All nodes within the same cluster must share the same application code. |
 | application.name | true | The container application name. |
-| application.boot.component | false | The container application boot component name. A boot component must implement the _com.tcdng.unify.core.application.BootService_ interface. If this property is not set in configuration the container uses the default boot component with name  “default-bootservice”. |
+| application.boot.component | false | The container application boot component name. A boot component must implement the _BootService_ interface. If this property is not set in configuration the container uses the default boot component with name  “default-bootservice”. |
 | application.locale | false | The application locale. Use the format \<language code>\[_\<country code>\[_\<variant code>]]. Defaults to the JVM locale if not set. |
 | application.timezone | false | The application time zone ID. The ID in full name, for example 'Africa/Lagos', or custom ID such as 'GMT+1:00'. |
 | application.messages.base | false | A list of base names for the property files backing the container’s application message resource bundles. |
-| application.interfaces |false | A list of the names the container’s application interface components. All components in this list must implement the _com.tcdng.unify.core.UnifyContainerInterface_ component interface. |
+| application.interfaces |false | A list of the names the container’s application interface components. All components in this list must implement the _UnifyContainerInterface_ component interface. |
 | application.command.interface.enabled | false | This property determines if the container’s command interface is enabled. It is a boolean property and defaults to 'false' |
 | application.layout | false | A list of application layout class names. Names should be ordered by preference as the container would search for layout related components, references and templates using this list. |
 | application.customization | false | A list of application customization extension names. Names should be ordered by preference as the container would search for customization components using this list. |
