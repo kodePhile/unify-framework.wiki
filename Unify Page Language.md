@@ -4,6 +4,8 @@ Unify Page Language (UPL), a feature of the Unify framework, is a language used 
 
 <img src="images/descriptor.png" alt="Descriptor" width="560" align="center">
 
+Figure 1: UPL Descriptor Breakdown
+
 A descriptor is a string that begins with the exclamation symbol ‘!’ followed by a component type with optional instance ID (depending on component type) and a set of UPL attribute-value pairs. The component type and ID pair is separated by the ‘:’ symbol. An attribute and value pair is also separated by the same symbol. All pairs are separated by any whitespace symbol. An attribute can have different types of values some of which are specified by special tokens. Special tokens begin with the ‘$’ symbol followed by a reserved character, an opening brace, content string and finally a closing brace.
 
 ## UPL Component
