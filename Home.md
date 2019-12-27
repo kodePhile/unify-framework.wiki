@@ -4,7 +4,7 @@ Unify Framework is a server-side component-based framework for developing web ap
 
 The framework makes available, to the developer, a solid set of reusable and extensible software components built using simple high level abstractions that effectively hide the details of underlying complexities from the developer.
 
-The framework aims to avoid the mishmash of varying technologies by providing a unified full stack platform.
+All components, from UI widgets to business logic and database components, share a common DNA allowing for the same basic simplicity across the framework. Components are provided for the full web application stack making the need for the mishmash of varying technologies very minimal.
 
 * [Unify Container](/tcdng/unify-framework/wiki/Unify-Container)
 * [Unify Component](/tcdng/unify-framework/wiki/Unify-Component)
