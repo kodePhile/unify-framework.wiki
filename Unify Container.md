@@ -13,5 +13,15 @@ The container manages components as singletons or non-singletons depending on ho
 | application.boot.component | false | The container application boot component name. A boot component must implement the _com.tcdng.unify.core.application.BootService_ interface. If this property is not set in configuration the container uses the default boot component with name  “default-bootservice”. |
 | application.locale | false | The application locale. Use the format \<language code>\[_\<country code>\[_\<variant code>]]. Defaults to the JVM locale if not set. |
 | application.timezone | false | The application time zone ID. The ID in full name, for example 'Africa/Lagos', or custom ID such as 'GMT+1:00'. |
-
-
+| application.messages.base | false | A list of base names for the property files backing the container’s application message resource bundles. |
+| application.interfaces |false | A list of the names the container’s application interface components. All components in this list must implement the _com.tcdng.unify.core.UnifyContainerInterface_ component interface. |
+| application.command.interface.enabled | false | This property determines if the container’s command interface is enabled. It is a boolean property and defaults to 'false' |
+| application.layout | false | A list of application layout class names. Names should be ordered by preference as the container would search for layout related components, references and templates using this list. |
+| application.customization | false | A list of application customization extension names. Names should be ordered by preference as the container would search for customization components using this list. |
+| application.logger.pattern | false | The logging pattern to be used by container for logging messages. |
+| application.logger.level | false | The container’s logging level which can be in {OFF, FATAL, ERROR, WARN, INFO, DEBUG, TRACE, ALL}. |
+| application.logger.toconsole | false | A boolean property that indicates if the the container should log messages to the system console or not. Defaults to 'false' |
+| application.logger.tofile | false | A boolean property for enabling or disabling the logging of messages to a file by the container. Defaults to 'false' |
+| application.logger.filename | false | The file name to log messages to if logging to file is enabled. |
+| application.logger.filemaxsize | false | The maximum file size in bytes for a log file if logging to file is enabled. Size suffixes “KB”, “MB” and “GB” are allowed. Defaults to '1MB'. |
+| application.logger.filemaxbackup | false | The maximum number of backup file to keep if logging to file is enabled. Defaults to 3. |
