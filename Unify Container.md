@@ -11,7 +11,7 @@ The container manages components as singletons or non-singletons depending on ho
 | application.code | true | The container application code. All nodes within the same cluster must share the same application code. |
 | application.name | true | The container application name. |
 | application.boot.component | false | The container application boot component name. A boot component must implement the _com.tcdng.unify.core.application.BootService_ interface. If this property is not set in configuration the container uses the default boot component with name  “default-bootservice”. |
-| application.locale | false | The application locale. Use the format <language code>[_<country code>[_<variant code>]]. Defaults to the JVM locale if not set. |
+| application.locale | false | The application locale. Use the format \<language code>\[_\<country code>\[_\<variant code>]]. Defaults to the JVM locale if not set. |
 | application.timezone | false | The application time zone ID. The ID in full name, for example 'Africa/Lagos', or custom ID such as 'GMT+1:00'. |
 
 
