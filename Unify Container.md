@@ -37,6 +37,8 @@ The container startup sequence is as follows:
 
 ### Startup with Manual Configuration
 
+Listing 1: Startup with Manual Configuration
+
 ```java
 // Set container environment
 TypeRepository typeRepository = TypeUtils.getTypeRepositoryFromClasspath();
@@ -54,8 +56,10 @@ UnifyContainerConfig ucc = UnifyContainerConfig.newBuilder()
     .setProperty(UnifyCorePropertyConstants.APPLICATION_LOG_FILEMAXSIZE, "100MB")
     .setProperty(UnifyCorePropertyConstants.APPLICATION_LOG_FILEMAXBACKUP, "4")
     .scan(typeRepository)
-    .addComponentConfig("booking-service", "Booking Service", BookingService.class, true,
-        new UnifyComponentSettings(new Setting("maxBookingEntries", Integer.valueOf(10)),
+    .addComponentConfig("booking-service", "Booking Service",
+        BookingService.class, true,
+        new UnifyComponentSettings(
+            new Setting("maxBookingEntries", Integer.valueOf(10)),
             new Setting("applyDiscounts", Boolean.TRUE)))
     .addComponentConfig("loan-service", "Loan Service", LoanService.class, true)
     .build();
@@ -66,6 +70,8 @@ container.startup(uce, ucc);
 ```
 
 ### Startup with Configuration from XML
+
+Listing 2: Startup with Manual Configuration (XML configuration)
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -95,6 +101,8 @@ container.startup(uce, ucc);
     </components>
 </unify>
 ```
+
+Listing 3: Startup with Manual Configuration (Java)
 
 ```java
 // Set container environment
