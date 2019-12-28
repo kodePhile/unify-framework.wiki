@@ -12,13 +12,119 @@ The container manages components as singletons or non-singletons depending on ho
 
 To startup a _UnifyContainer_ you create a new instance with using the zero-argument constructor then you invoke its _startup()_ passing two arguments - a _UnifyContainerEnvironment_ object and a _UnifyContainerConfig_ object.
 
-The _UnifyContainerEnvironment_ object holds a _TypeRepository_ and the container’s working path. A _TypeRepository_ contains information on component types that are available to the container; these are types that can be loaded from the JVM’s class path. Type repositories can be constructed using the _TypeUtils.getTypeRepositoryFromClasspath()_ or _WebTypeUtils.getTypeRepositoryFromServletContext()_ static methods. The methods scan for type information in the entire JVM class path and/or servlet context paths for classes annotated with the _@Component annotation_. The working path is the system path that contains all folders and files specific to a container. It must contain at least one folder – the ‘conf’ folder- which in turn must contain the container’s configuration file – ‘unify.xml’.
+The _UnifyContainerEnvironment_ object holds a _TypeRepository_ and the container’s working path. A _TypeRepository_ contains information on component types that are available to the container; these are types that can be loaded from the JVM’s class path. Type repositories can be constructed using the _TypeUtils.getTypeRepositoryFromClasspath()_ or _WebTypeUtils.getTypeRepositoryFromServletContext()_ static methods. The methods scan for type information in the entire JVM class path and/or servlet context paths for classes annotated with the _@Component annotation_. The working path is the system path that contains all folders and files specific to a container. When utilizing default startup from configuration XML, the working folder must contain at least one folder – the ‘conf’ folder- which in turn must contain the container’s configuration file – ‘unify.xml’.
 
 ```
--workingFolder
-  &#195;&#196;conf
-  |
+|-- workingFolder
+    |-- conf
+        |-- unify.xml
+    |-- download
+    |-- logs
+    |-- web
+        |-- images
 ```
+
+The _UnifyContainerConfig_ object holds application attributes, container properties values and component configurations. This object can be populated manually or by using the framework utility _UnifyConfigUtils_ class which has the _readConfigFromTypeRepository()_  method and variants of _readConfigFromXml()_ methods that can be used to populate the configuration object from a _TypeRepository_ or from an XML configuration _File_, _InputStream_ or _String_. The set of component configurations in a _UnifyContainerConfig_ object determines the type of components that the container can create and how they are managed.
+
+Configuration for a component is represented by the _UnifyComponentConfig_ class with its properties represented by the _UnifyComponentSettings_ class.
+
+The container startup sequence is as follows: 
+* The container sets all its internal properties with the values from the configuration object and initializes its internal components. 
+* Business logic components that implement the _BusinessService_ interface are detected and proxy classes generated and loaded for them.  
+* The application _BootService_ component specified by the configuration 'application.boot.component' property is created, initialized and its _startup()_ method is fired. 
+* All components with periodic methods (methods annotated with the _@Periodic_ annotation)  are detected and are setup to run in a periodic schedule.  
+* All configured _UnifyContainerInterface_ components are created, initialized and opened to start servicing requests.
+
+### Startup with Manual Configuration
+
+```java
+// Set container environment
+TypeRepository typeRepository = TypeUtils.getTypeRepositoryFromClasspath();
+UnifyContainerEnvironment uce =
+    new UnifyContainerEnvironment(typeRepository, "/MyWorkingFolder");
+
+// Set container configuration
+UnifyContainerConfig ucc = UnifyContainerConfig.newBuilder()
+    .productionMode(true).clusterMode(false)
+    .setProperty(UnifyCorePropertyConstants.APPLICATION_NAME, "Booking App!")
+    .setProperty(UnifyCorePropertyConstants.APPLICATION_LOG_LEVEL, "DEBUG")
+    .setProperty(UnifyCorePropertyConstants.APPLICATION_LOG_TO_CONSOLE, "false")
+    .setProperty(UnifyCorePropertyConstants.APPLICATION_LOG_TO_FILE, "true")
+    .setProperty(UnifyCorePropertyConstants.APPLICATION_LOG_FILENAME, "bookit.log")
+    .setProperty(UnifyCorePropertyConstants.APPLICATION_LOG_FILEMAXSIZE, "100MB")
+    .setProperty(UnifyCorePropertyConstants.APPLICATION_LOG_FILEMAXBACKUP, "4")
+    .scan(typeRepository)
+    .addComponentConfig("booking-service", "Booking Service", BookingService.class, true,
+        new UnifyComponentSettings(new Setting("maxBookingEntries", Integer.valueOf(10)),
+            new Setting("applyDiscounts", Boolean.TRUE)))
+    .addComponentConfig("loan-service", "Loan Service", LoanService.class, true)
+    .build();
+
+// Create and start container
+UnifyContainer container = new UnifyContainer();
+container.startup(uce, ucc);
+```
+
+### Startup with Configuration from XML
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<unify id="instance_0001" production="false" cluster="false"
+    version="1.0">
+    <!-- Settings -->
+    <properties>
+        <property name="application.name" value="Booking App!"/>
+        <property name="application.logger.level" value="DEBUG"/>
+        <property name="application.logger.toconsole" value="false"/>
+        <property name="application.logger.tofile" value="true"/>
+        <property name="application.logger.filename" value="bookit.log"/>
+        <property name="application.logger.filemaxsize" value="100MB"/>
+        <property name="application.logger.filemaxbackup" value="4"/>
+    </properties>
+    
+    <!-- COMPONENTS -->
+    <components>
+        <component name="booking-service"
+            class="com.tcdng.unify.samples.BookingService"/>
+            <properties>
+                <property name="maxBookingEntries" value="10"/>
+                <property name="applyDiscounts" value="true"/>
+            </properties>
+        <component name="loan-service"
+            class="com.tcdng.unify.samples.LoanService"/>
+    </components>
+</unify>
+```
+
+```java
+// Set container environment
+TypeRepository typeRepository = TypeUtils.getTypeRepositoryFromClasspath();
+UnifyContainerEnvironment uce =
+    new UnifyContainerEnvironment(typeRepository, "/MyWorkingFolder");
+
+// Set container configuration
+File xmlFile = new File(uce.getEnvironmentFilename("conf/unify.xml"));
+UnifyContainerConfig ucc = UnifyContainerConfig.newBuilder()
+    .readXml(xmlFile)
+    .build();
+
+// Create and start container
+UnifyContainer container = new UnifyContainer();
+container.startup(uce, ucc);
+```
+
+## Container Shutdown
+
+A container instance that is started and running can be shutdown in two ways:
+1. One by invoking the _shutdown()_ method on the _UnifyContainer_ instance.
+2. Sending a “shutdown” command to the container through its command interface. The command interface must be open and servicing requests.
+
+The shutdown sequence is as follows: 
+* All interfaces are closed. The _stopServicingRequests()_ method is fired for each _UnifyContainerInterface_ component including the container’s command interface component.  
+* Cancel commands are sent to all periodic tasks via corresponding task monitors. 
+* The _shutdown()_ method is called on the application _BootService_ component.
+* Each singleton component instance in the container’s component pool is terminated by invoking its _terminate()_ method.
+
 
 ## Container Settings
 
