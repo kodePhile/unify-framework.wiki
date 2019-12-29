@@ -161,6 +161,7 @@ The shutdown sequence is as follows:
 | application.session.timeout | false | User session timeout in seconds. Defaults to 600. |
 | application.web.home | false | The application home page controller. Defaults to '/home'. |
 | application.web.common | false | The application common utilities page controller. Defaults to '/commonutilities'. |
+| application.web.theme | false | The application theme relative path. Defaults to '/web/themes/farko'. |
 | application.web.stylesheet | false | List of additional application web client style sheets. |
 | application.web.script | false | List of additional application web client scripts. |
 | application.web.remote.viewing | false | Indicates if application can be viewed remotely. Defaults to 'false'. |
