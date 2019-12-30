@@ -12,8 +12,7 @@ Figure 1.0 Database components
 
 ## Entity Definition
 
-An entity class can be mapped to a database table, view or a table-view combination. You define an entity class by annotating a Java bean class that implements the _Entity_ interface with the _@Table_ or _@View_ annotation
-and using other supporting annotations like _@Id_, _@Column_  and _@ListOnly_ to specify persistent properties.
+An entity class can be mapped to a database table, view or a table-view combination. You define an entity class by annotating a Java bean class that implements the _Entity_ interface with the _@Table_ or _@View_ annotation and using other supporting annotations like _@Id_, _@Column_  and _@ListOnly_ to specify persistent properties.
 
 ### Table Mapping
 
@@ -21,10 +20,7 @@ _Author_ entity class maps to 'AUTHOR' table.
 
 ```java
 @Table
-public class Author extends AbstractEntity {
-
-    @Id
-    private Long id;
+public class Author extends AbstractSequencedEntity {
 
     @Column
     private String name;
@@ -44,7 +40,8 @@ public class Author extends AbstractEntity {
     public Author() {
     
     }
-...
+
+    ... (getters/setters)
 }
 ```
 
@@ -63,13 +60,10 @@ _Book_ entity class maps to 'BOOK' table and 'V_BOOK' view.
 
 ```java
 @Table
-public class Book extends AbstractEntity {
+public class Book extends AbstractSequencedEntity {
 
     @ForeignKey(Author.class)
     private Long authorId;
-
-    @Id
-    private Long id;
 
     @Column
     private String title;
@@ -82,7 +76,8 @@ public class Book extends AbstractEntity {
 
     @ListOnly(key = "authorId", property = "name")
     private String authorName;
-...
+
+    ... (getters/setters)
 }
 ```
 
