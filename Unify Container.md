@@ -2,7 +2,9 @@
 
 The Unify container is a configurable lightweight Java object that provides an environment for Unify components to run. It creates and maintains a pool of component instances that operate together to provide application functionality. It also provides the necessary internal contexts which the components use to interact with one another and with the container itself. Primarily, the container container does is to instantiate components and wire them together. All other functionality that the container provides - like session management, transaction management and cluster management - are made available indirectly by specialized components which themselves are maintained by the container.
 
+<p align="center">
 <img src="images/unifycontainer.png" alt="Unify Container" align="center">
+</p>
 
 Figure 1: Unify Container
 
