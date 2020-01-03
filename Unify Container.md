@@ -6,7 +6,9 @@ The Unify container is a configurable lightweight Java object that provides an e
 <img src="images/unifycontainer.png" alt="Unify Container" align="center">
 </p>
 
+<p align="center">
 Figure 1: Unify Container
+</p>
 
 The container manages components as singletons or non-singletons depending on how the they are configured. It uses a form lazy component instantiation where components are created and initialized only at the first time they are needed. Single instances of singleton components are created and maintained through out the lifetime of the container. The container manages the termination of such instances at shutdown. Termination of non-singleton instances created by the container is not managed. Like their singleton counterparts, they go through garbage collection when there is no longer any reference to them.
 
