@@ -155,7 +155,7 @@ Author author =
     new Author("Paul Horowitz", "+12345678", "paul.horowitz@castle.com");
 
 // Create record
-Long id = (Long) db().create(author);
+Long id = (Long) db.create(author);
 ```
 
 Entity class instances just hold data and are not tied to table rows. Create multiple records using the same object. 
@@ -248,7 +248,7 @@ author.setName("Helon Habila");
 author.setTelephone("+234802345678");
 author.setEmail("helon.habila@writers.com");
 
-db().updateById(author);
+db.updateById(author);
 ```
 
 Update specific columns in a record by ID.
@@ -260,7 +260,7 @@ Database db = ...
 // Update author email and telephone by ID
 Long authorId = ...
 
-db().updateById(Author.class, authorId,
+db.updateById(Author.class, authorId,
         new Update().add("email", "tom.jones@music.com")
             .add("telephone", "+12993884774"));
 ```
@@ -276,7 +276,7 @@ Database db = ...
 Query<Book> query = Query.of(Book.class)
                     .addEquals("genre", "horror")
                     .addLessThan("price", Double.valueOf(24.25));
-db().updateAll(query, new Update().add("price", 30.00));
+db.updateAll(query, new Update().add("price", 30.00));
 ```
 
 ### Deleting Database Records
@@ -299,7 +299,7 @@ Delete multiple records that match certain criteria.
 Database db = ...
 
 // Delete all books with title like 'The Sky'.
-db().deleteAll(Query.of(Book.class)
+db.deleteAll(Query.of(Book.class)
                     .addLike("title", "The Sky"));
 ```
 
