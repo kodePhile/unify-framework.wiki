@@ -59,4 +59,6 @@ Unify Framework
   * [Controllers](/tcdng/unify-framework/wiki/Controllers)
     * [PageController](/tcdng/unify-framework/wiki/PageController)
     * [ResourceController](/tcdng/unify-framework/wiki/ResourceController)
+    * RemoteCallController
+    * PlainController
   
