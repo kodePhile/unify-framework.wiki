@@ -59,3 +59,4 @@ pageBean.setImageGenerator(imageGenerator);
 | srcBinding | false | String | Specifies the bean property or container scope attribute whose value is the source of the image. |
 | scope | false | String | Specifies the image source scope if the source string value is enclosed in the context scope tag $o{}. The value of this attribute can be any string in the set: {APPLICATION,SESSION}. |
 | clearOnRead | false | Boolean | Indicates if image source should be cleared from context when read. It is taken into consideration only when the image source is scoped. Defaults to 'true'. |
+| debounce | true | boolean | Indicates if widget should participate in debounce action. Defaults to 'false'. |

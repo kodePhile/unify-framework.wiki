@@ -24,3 +24,4 @@ Listing 2: Button with icon UPL
 | Name | Required | Type | Description |
 |------|----------|------|-------------|
 | imageSrc | true | String | Specifies the image resource to be used when rendering button. |
+| debounce | true | boolean | Indicates if widget should participate in debounce action. Defaults to 'true'. |
