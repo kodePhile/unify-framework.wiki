@@ -9,7 +9,7 @@ Component-container interaction is facilitated through a _UnifyComponentContext_
 
 ## Implementing a Component
 
-To implement a component, it is recommended you find a suitable abstract base class depending on your requirements and then extend it. The most fundamental base class for components that is provided by the framework is the _AbstactUnifyComponent_ class.
+To implement a component, it is recommended you find a suitable abstract base class depending on your requirements and then extend it. The most fundamental base class for components that is provided by the framework is the _AbstractUnifyComponent_ class.
 1. Define a component interface
 2. Implement the concrete class annotated with _@Component_
 
