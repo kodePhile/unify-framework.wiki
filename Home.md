@@ -10,16 +10,16 @@ Figure 1: Unify Framework
 
 All components, from UI widgets to business logic and database components, share a common DNA allowing for the same basic simplicity across the framework. 
 
-Components are provided for the full web application stack which makes the need for the mishmash of varying technologies very minimal.
+Components are provided for the full web application stack which makes the need for the mishmash of varying technologies unnecessary.
 
 <img src="images/unifyarchitecture.png" alt="Unify Architecture" align="center">
 
 Figure 2: Architecture
 
-The framework architecture adopts the popular 3-tier architecture for web applications which is composed of three layers of computing � the presentation tier, business logic tier and data tier. The MVC model is used in the presentation tier with view elements based on UPL templates.
+The framework architecture adopts the popular 3-tier architecture for web applications which is composed of three layers of computing – the presentation tier, business logic tier and data tier. The MVC model is used in the presentation tier with view elements based on UPL templates.
 
-* [Unify Container](/kodePhile/unify-framework/wiki/Unify-Container)
-* [Unify Component](/kodePhile/unify-framework/wiki/Unify-Component)
-* [Unify Page Language](/kodePhile/unify-framework/wiki/Unify-Page-Language)
-* [Core Components](/kodePhile/unify-framework/wiki/Core-Components)
-* [Web Components](/kodePhile/unify-framework/wiki/Web-Components)
+* [Unify Container](/tcdng/unify-framework/wiki/Unify-Container)
+* [Unify Component](/tcdng/unify-framework/wiki/Unify-Component)
+* [Unify Page Language](/tcdng/unify-framework/wiki/Unify-Page-Language)
+* [Core Components](/tcdng/unify-framework/wiki/Core-Components)
+* [Web Components](/tcdng/unify-framework/wiki/Web-Components)
